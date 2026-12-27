@@ -42,12 +42,13 @@ button:disabled{opacity:.45;cursor:default}
 .tray::before,.tray::after{content:"";position:absolute;top:8px;width:26px;height:16px;background:#fff;border:2px solid #7d8a90}
 .tray::before{left:-27px;border-radius:8px 0 0 8px}.tray::after{right:-27px;border-radius:0 8px 8px 0}
 .thead{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
-.thead b{font-weight:700}.thead span{background:#2c1233;color:#fff;border-radius:99px;padding:1px 9px;white-space:nowrap}
+.thead b{font-weight:700}.thead span{font-weight:600;background:#2c1233;color:#fff;border-radius:99px;padding:1px 9px;white-space:nowrap}
 .thead span.late{background:#d22f16}
 .foods{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .food{display:flex;align-items:center;gap:4px;background:#fffdf4;border-color:#2c12334d;color:#2c1233;padding:2px 9px 2px 3px;font-size:14px;text-align:left}
 .food svg{width:36px;height:36px;flex:none}.food[aria-pressed=true]{background:#2c1233;color:#fff}
-.food small{font-size:13px;font-weight:400}.food .n{font:800 18px/1 Gabarito,Figtree,sans-serif}
+/* un solo criterio: nombre en negrita, datos todos iguales y más suaves */
+.food,.ing,.rc b,#pfood{font-weight:700}.food small,.ing small,.rc small,#pfood small{display:block;font:400 13.5px/1.3 Figtree,sans-serif;opacity:.78}
 .void{font-size:14px;color:#4b5358;padding:10px 0}
 .wait{opacity:.5}
 .base{margin:0 14px;padding:12px 16px 14px;background:linear-gradient(#fff,#dfe3e4);border:2px solid #7d8a90;border-bottom:10px solid #4c4f54;border-radius:6px 6px 34px 34px}
@@ -60,7 +61,7 @@ button:disabled{opacity:.45;cursor:default}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px;margin-top:8px}
 .grid h3{grid-column:1/-1;font-size:17px;margin-top:12px}.grid h3:first-child{margin-top:4px}
 .ing{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;font-size:14px;background:transparent;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;line-height:1.15}
-.ing svg{width:46px;height:46px}.ing small{font-weight:400;font-size:13px}
+.ing svg{width:46px;height:46px}
 .bal{margin-top:14px;padding-top:12px;border-top:1.5px solid var(--line)}
 .warn{color:var(--red);font-weight:600;font-size:15px;margin-top:8px}
 </style>
@@ -126,7 +127,7 @@ dialog{border:0;border-radius:22px;padding:22px;width:min(420px,calc(100vw - 32p
 dialog::backdrop{background:#22102acc}dialog h2{font-size:30px}
 #pin{display:flex;gap:16px;align-items:center;margin:16px 0}
 .mini{flex:none;width:92px;display:grid;gap:4px}.mini i{font:800 18px/34px Gabarito,Figtree,sans-serif;text-align:center;border-radius:6px;background:var(--line)}.mini i.on{background:#ffd43b;color:#2c1233;outline:3px solid var(--red)}
-#pfood{display:grid;gap:8px;font-size:18px;font-weight:700;line-height:1.2}#pfood div{display:flex;gap:10px;align-items:center}#pfood svg{width:54px;height:54px;flex:none}#pfood small{display:block;font-weight:400;font-size:15px}
+#pfood{display:grid;gap:8px;font-size:18px;font-weight:700;line-height:1.2}#pfood div{display:flex;gap:10px;align-items:center}#pfood svg{width:54px;height:54px;flex:none}#pfood small{font-size:16px}
 #pbtn{display:grid;gap:8px;margin-top:16px}#pbtn button{min-height:52px;font-size:18px}
 </style>
 <style>
@@ -144,13 +145,13 @@ dialog::backdrop{background:#22102acc}dialog h2{font-size:30px}
 #cg{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px max(20px,env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-content:start}
 .rc{display:flex;flex-direction:column;gap:4px}.rc>button:first-child{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:12px;border-radius:16px;background:var(--paper);color:var(--ink)}
 .rc>button[aria-pressed=true]{border:3px solid var(--red);padding:10.5px;background:light-dark(#ffd43b,#5a3a68)}
-.rc .ic{display:flex;flex-wrap:wrap}.rc svg{width:40px;height:40px;margin-right:-4px}.rc b{font:700 17px/1.2 Gabarito,Figtree,sans-serif}.rc small{font-size:14px;font-weight:400;margin-top:auto}
+.rc .ic{display:flex;flex-wrap:wrap}.rc svg{width:40px;height:40px;margin-right:-4px}.rc b{font:700 17px/1.2 Gabarito,Figtree,sans-serif}.rc small{margin-top:auto}
 .rc .del{min-height:36px;font-size:14px;padding:4px}
 </style>
 <dialog id="cd" aria-labelledby="ch"><div class="ch"><div><h2 id="ch" data-t="cat">Rezepte</h2><button id="cx" data-t="close">Schliessen</button></div><div id="cf"></div></div><div id="cg"></div></dialog>
 <style>
 #ed{width:min(340px,calc(100vw - 32px));text-align:center}#ei svg{width:84px;height:84px;display:block;margin:auto}#ed h2{font-size:26px}
-#eq{font:800 30px/1.15 Gabarito,Figtree,sans-serif;margin-top:10px}#ek{margin-top:2px}
+#eq,#ek{font-size:18px;font-weight:400;color:var(--soft)}#eq{margin-top:8px}
 .eb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 12px}.eb button{height:64px;padding:0;display:grid;place-items:center;border-radius:16px}.eb svg{width:30px;height:30px}
 #ex{background:var(--red);border-color:var(--red);color:var(--on)}#eok{width:100%;min-height:50px}
 </style>
@@ -438,7 +439,7 @@ function draw(){
   build();const{L,tot,prog}=plan;
   const cur=R.find(isR);$('catn').textContent=cur?cur[0]:plan.name;
   $('trays').innerHTML=[3,2,1].map(t=>{const f=L.filter(i=>i.tray==t),s=f.length?Math.min(...f.map(i=>i.at)):0;
-    return `<div class="tray" data-at="${f.length?s:''}"><div class="thead"><b>${t$.tray} ${t}${t$.pos[t]}</b>${f.length?`<span class="${s?'late':''}">${s?t$.at(s):t$.start}</span>`:''}</div><div class="foods">${f.map(i=>`<button class="food" data-f="${i.i}" aria-pressed="${sel==i.i}">${svg(i.id)}<span>${I[i.id][3]=='u'?`<b class="n">${i.q} ×</b> ${I[i.id][0]}`:`${I[i.id][0]}<br><small>${amt(i)}</small>`}${i.at>s?`<br>min ${i.at}`:''}${bowl(i.id)?'<br>'+t$.inb:''}</span></button>`).join('')||`<span class="void">${t$.empty}</span>`}</div></div>`}).join('');
+    return `<div class="tray" data-at="${f.length?s:''}"><div class="thead"><b>${t$.tray} ${t}${t$.pos[t]}</b>${f.length?`<span class="${s?'late':''}">${s?t$.at(s):t$.start}</span>`:''}</div><div class="foods">${f.map(i=>`<button class="food" data-f="${i.i}" aria-pressed="${sel==i.i}">${svg(i.id)}<span>${I[i.id][0]}<small>${[amt(i),bowl(i.id)?t$.inb:'',i.at>s?'min '+i.at:''].filter(Boolean).join('<br>')}</small></span></button>`).join('')||`<span class="void">${t$.empty}</span>`}</div></div>`}).join('');
   $('tabs').innerHTML=Object.keys(t$.C).map(c=>`<button data-c="${c}" aria-pressed="${c==tab}">${t$.C[c]}</button>`).join('');
   $('grid').innerHTML=G[tab].map((g,n)=>(t$.G[tab][n]?`<h3>${t$.G[tab][n]}</h3>`:'')+g.map(k=>`<button class="ing" data-i="${k}" aria-pressed="${st.items.some(i=>i.id==k)}">${svg(k)}${I[k][0]}<small>${has(k,'a')?'~':''}${I[k][5]==I[k][6]?I[k][5]:I[k][5]+'-'+I[k][6]} min</small><small>${kc(k,I[k][2])} kcal</small></button>`).join('')).join('');
   const ha=k=>st.items.some(i=>i.id==k),hc=c=>st.items.some(i=>I[i.id][1]==c),pr=hc('p')||st.x.some(k=>X[k][2])||(ha('quinoa')&&st.x.includes('feta'));
