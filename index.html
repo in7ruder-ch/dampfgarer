@@ -31,7 +31,7 @@ button:disabled{opacity:.45;cursor:default}
 </head>
 <body>
 <style>
-.top{padding-bottom:28px}.langs{display:flex;justify-content:flex-end;gap:8px;margin-bottom:6px}.langs button{position:relative;min-width:26px;min-height:24px;padding:2px 5px;font-size:13px;border-radius:7px}.langs button::after{content:'';position:absolute;inset:-10px -4px}.cols{display:grid;gap:24px;margin-top:12px}
+.top{padding-bottom:28px}.langs{display:flex;justify-content:flex-end;gap:14px;padding:5px;margin-bottom:6px}.langs button{position:relative;min-height:0;padding:0;width:30px;height:20px;border:0;border-radius:4px;opacity:.6}.langs svg{display:block;width:30px;height:20px;border-radius:4px;box-shadow:0 0 0 1px #0003}.langs button[aria-pressed=true]{opacity:1;background:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4.5px var(--ink)}.langs button::after{content:'';position:absolute;inset:-12px -7px}.cols{display:grid;gap:24px;margin-top:12px}
 @media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}}
 .pot{max-width:460px;margin:8px auto 0;width:100%}
 .lid{height:34px;margin:18px 30px 0;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(100deg,#dfe7ea,#fff 35%,#b9c5ca);border:2px solid #7d8a90;border-bottom-width:5px;position:relative}
@@ -52,6 +52,7 @@ button:disabled{opacity:.45;cursor:default}
 .scr{background:#191420;color:#fff;border-radius:10px;padding:12px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
 .scr .big{font-size:34px;white-space:nowrap;font-variant-numeric:tabular-nums}.scr p:empty{display:none}.scr p{flex:1 0 100%;font-size:17px;font-weight:600;line-height:1.25}.scr p::first-letter{text-transform:uppercase}
 .pg{display:flex;align-items:center;gap:8px;background:#ffd43b;color:#2c1233;border-radius:8px;padding:5px 12px;font-size:15px;font-weight:700}.pg span{display:block}.pg span::first-letter{text-transform:uppercase}
+.adj{max-width:432px;margin:12px auto 0;text-align:center;font-weight:600}.adj div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}.adj button{font-size:19px;padding:8px 4px}
 .ctl{justify-content:center;margin-top:12px}
 .edit{background:var(--paper);border-radius:16px;padding:14px;margin-top:12px;display:grid;gap:10px}
 .pick{background:var(--paper);border-radius:20px;padding:18px}
@@ -62,7 +63,7 @@ button:disabled{opacity:.45;cursor:default}
 .warn{color:var(--red);font-weight:600;font-size:15px;margin-top:8px}
 </style>
 <section class="band top"><div class="in">
-<div class="langs" role="group" aria-label="Idioma, language, Sprache"><button data-lang="es" aria-label="Español">ES</button><button data-lang="en" aria-label="English">EN</button><button data-lang="de" aria-pressed="true" aria-label="Deutsch">DE</button></div>
+<div class="langs" role="group" aria-label="Idioma, language, Sprache"><button data-lang="es" aria-label="Español"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#74acdf" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 6.7h30v6.6H0z"/><circle cx="15" cy="10" r="2.3" fill="#f6b40e"/></svg></button><button data-lang="en" aria-label="English"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M30 0L0 20"/><path stroke="#c8102e" stroke-width="1.6" d="M0 0l30 20M30 0L0 20"/><path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg></button><button data-lang="de" aria-pressed="true" aria-label="Deutsch"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#000" d="M0 0h30v7H0z"/><path fill="#d00" d="M0 6.7h30v7H0z"/><path fill="#ffce00" d="M0 13.3h30V20H0z"/></svg></button></div>
 <h1 data-t="h1">Was dämpfst du heute?</h1>
 <div class="scroll" id="pres" aria-label="Recetas de base"></div>
 <div class="cols">
@@ -71,6 +72,7 @@ button:disabled{opacity:.45;cursor:default}
     <div class="lid"></div><div id="trays"></div>
     <div class="base"><div class="scr"><div class="big" id="clock"></div><div class="pg" id="pg"><span data-t="prog"></span><b class="big" id="pn"></b></div><p id="scr"></p></div></div>
   </div>
+  <div class="adj" id="adj" hidden><p data-t="adj"></p><div><button data-m="-5">−5</button><button data-m="-1">−1</button><button data-m="1">+1</button><button data-m="5">+5</button></div></div>
   <div class="row ctl"><button class="main" id="go">Empezar a cocinar</button><button id="undo" data-t="undo">Deshacer</button><button id="clear" data-t="clear">Vaciar</button></div>
   <div class="edit" id="edit" hidden></div>
   <p class="soft" id="msg" role="status" style="text-align:center;margin-top:10px">Tocá un alimento de la bandeja para cambiarlo, moverlo o ajustar la cantidad.</p>
@@ -128,6 +130,12 @@ dialog::backdrop{background:#22102acc}dialog h2{font-size:30px}
 #pfood{display:grid;gap:8px;font-size:18px;font-weight:700;line-height:1.2}#pfood div{display:flex;gap:10px;align-items:center}#pfood svg{width:54px;height:54px;flex:none}#pfood small{display:block;font-weight:400;font-size:15px}
 #pbtn{display:grid;gap:8px;margin-top:16px}#pbtn button{min-height:52px;font-size:18px}
 </style>
+<style>
+#inst{position:fixed;z-index:5;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));max-width:460px;margin:auto;background:var(--paper);color:var(--ink);border-radius:20px;padding:16px;box-shadow:0 8px 40px #0007;display:grid;grid-template-columns:60px minmax(0,1fr);gap:6px 14px;align-items:center}
+#inst img{width:60px;height:60px;border-radius:14px}#inst p,#inst .row{grid-column:1/-1}#inst .row{margin-top:6px}#inst .row button{flex:1}
+#inst svg{width:20px;height:20px;vertical-align:-4px}
+</style>
+<div id="inst" role="region" aria-labelledby="ih" hidden><img src="/icon-192.png" alt=""><h3 id="ih" data-t="ih"></h3><p id="itx"></p><div class="row"><button id="ino" data-t="ino"></button><button class="main" id="iyes"></button></div></div>
 <dialog id="pop" aria-labelledby="pt"><h2 id="pt"></h2><div id="pin"><div class="mini" id="pmini"></div><div id="pfood"></div></div><p id="ptx"></p><div id="pbtn"></div></dialog>
 
 <script>
@@ -260,7 +268,7 @@ es:{apx:'~ tiempo aproximado, no está en tu manual. Las kcal son por la porció
  w1:n=>`${n}: es más de lo que prevé la tabla del manual. Calculá más tiempo y revisá el punto.`,w2:n=>`${n}: puede gotear sobre lo de abajo. Mejor usá una bandeja más baja.`,w3:(t,n)=>`En la bandeja ${t} se agrega comida junto a ${n} a medio cocer. Mejor separalos.`,
  none:'Todavía no hay ingredientes.',del:'Borrar',nosave:'Todavía no guardaste ninguna. Armá un plato y tocá Guardar receta. Quedan en este dispositivo.',less:'Menos',more:'Más',out:'Quitar',auto:'Automática',swap:'Cambiar por:',
  ready:'Listo, a comer',allin:h=>`Todo adentro. Listo a las ${h}`,next:m=>`Próxima bandeja en ${m} min`,noing:'Sin ingredientes',noprog:'Sin programa, tiempo a mano',stop:'Terminar',go:'Empezar a cocinar',
- now:t=>`Agregá en la bandeja ${t}`,done:'Ya lo agregué',latenow:n=>`Lo agrego recién ahora (+${n} min)`,ontime:'Ya lo había agregado a tiempo',added:n=>`Sumé ${n} min al plan. Sumalos también en la vaporera con +.`,rmsg:'Combinación al azar. Tocá de nuevo para otra.',lmsg:'Receta cargada. Cambiá lo que quieras.',undone:'Deshecho.',cleared:'Vaporera vacía. Elegí ingredientes.',ended:'Cocción terminada.',began:'Dejá esta pantalla abierta para oír los avisos. Programá también el timer de la vaporera.',saved:'Guardada',nos:'No se pudo guardar',copied:'Copiada',noc:'No se pudo copiar',shop:'Compras',prep:'Preparación',cook:'Cocción',prog:'programa'},
+ adj:'Ajustar minutos restantes',adjd:'Reloj ajustado. Cambiá también el tiempo en la vaporera.',more5:'Le falta: 5 min más',ih:'Tené la app a mano',ino:'Ahora no',iyes:'Instalar',iok:'Entendido',i1:'Agregala a tu pantalla de inicio. Abre a pantalla completa y funciona sin conexión.',i2:s=>`Para agregarla a tu pantalla de inicio, tocá Compartir ${s} en el navegador y elegí <b>Agregar a inicio</b>.`,i3:'Para agregarla a tu pantalla de inicio, abrí el menú ⋮ del navegador y elegí <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.',now:t=>`Agregá en la bandeja ${t}`,done:'Ya lo agregué',latenow:n=>`Lo agrego recién ahora (+${n} min)`,ontime:'Ya lo había agregado a tiempo',added:n=>`Sumé ${n} min al plan. Sumalos también en la vaporera con +.`,rmsg:'Combinación al azar. Tocá de nuevo para otra.',lmsg:'Receta cargada. Cambiá lo que quieras.',undone:'Deshecho.',cleared:'Vaporera vacía. Elegí ingredientes.',ended:'Cocción terminada.',began:'Dejá esta pantalla abierta para oír los avisos. Programá también el timer de la vaporera.',saved:'Guardada',nos:'No se pudo guardar',copied:'Copiada',noc:'No se pudo copiar',shop:'Compras',prep:'Preparación',cook:'Cocción',prog:'programa'},
 en:{apx:'~ approximate time, not in your manual. The kcal are for the suggested portion.',kt:'Calories in this meal',about:'About',kn:'Estimate using average raw values, sauce included. It can vary quite a bit by brand and cut.',C:{p:'Protein',v:'Vegetables',e:'Base',f:'Dessert'},PN:{P1:'quick-cooking vegetables',P2:'slow-cooking vegetables',P3:'fish',P4:'rice, grains and pulses',P5:'white meat'},y:' and ',con:' with ',loc:'en-GB',
  h1:'What are you steaming today?',clear:'Clear',undo:'Undo',ing:'Ingredients',save:'Save recipe',copy:'Copy with shopping list',when:'When each thing goes in',step:'Cooking step by step',before:'Before you start',sauce:'Sauce',extra:'Add on the plate, no steaming',mine:'Your saved recipes',src:'Where the times come from',
  srcp:'Times, programs and cuts come from the table in your Convenient Series Deluxe manual. For meat and fish I always use the longest time in the range. For everything else I use the shortest if you cook a small amount. The manual does not say which program to pick for a mix: I take the one for the food that needs longest, and you adjust the minutes with + and -. Ingredients marked ~ are not in the manual, and their times are my estimates. The other programs are not used in recipes: P6 defrosts, P7 reheats and P8 keeps warm. Portions, sauces and combinations are my suggestions.',
@@ -273,7 +281,7 @@ en:{apx:'~ approximate time, not in your manual. The kcal are for the suggested 
  w1:n=>`${n}: this is more than the manual's table covers. Allow extra time and check that it is done.`,w2:n=>`${n}: may drip onto the food below. Better use a lower tray.`,w3:(t,n)=>`In tray ${t}, food is added next to half-cooked ${n}. Better keep them apart.`,
  none:'No ingredients yet.',del:'Delete',nosave:'Nothing saved yet. Build a meal and tap Save recipe. Recipes stay on this device.',less:'Less',more:'More',out:'Remove',auto:'Automatic',swap:'Swap for:',
  ready:'Ready, enjoy',allin:h=>`Everything is in. Ready at ${h}`,next:m=>`Next tray in ${m} min`,noing:'No ingredients',noprog:'No program, set time manually',stop:'Finish',go:'Start cooking',
- now:t=>`Add to tray ${t}`,done:'Added',latenow:n=>`Adding it now (+${n} min)`,ontime:'I already added it on time',added:n=>`Added ${n} min to the plan. Add them on the steamer too with +.`,rmsg:'Random combination. Tap again for another.',lmsg:'Recipe loaded. Change anything you like.',undone:'Undone.',cleared:'Steamer empty. Choose ingredients.',ended:'Cooking finished.',began:'Keep this screen open to hear the alerts. Set the steamer timer too.',saved:'Saved',nos:'Could not save',copied:'Copied',noc:'Could not copy',shop:'Shopping',prep:'Preparation',cook:'Cooking',prog:'program'},
+ adj:'Adjust minutes left',adjd:'Clock adjusted. Change the time on the steamer too.',more5:'Not done yet: 5 more min',ih:'Keep the app handy',ino:'Not now',iyes:'Install',iok:'Got it',i1:'Add it to your home screen. It opens full screen and works offline.',i2:s=>`To add it to your home screen, tap Share ${s} in your browser and choose <b>Add to Home Screen</b>.`,i3:'To add it to your home screen, open the browser menu ⋮ and choose <b>Install app</b> or <b>Add to Home screen</b>.',now:t=>`Add to tray ${t}`,done:'Added',latenow:n=>`Adding it now (+${n} min)`,ontime:'I already added it on time',added:n=>`Added ${n} min to the plan. Add them on the steamer too with +.`,rmsg:'Random combination. Tap again for another.',lmsg:'Recipe loaded. Change anything you like.',undone:'Undone.',cleared:'Steamer empty. Choose ingredients.',ended:'Cooking finished.',began:'Keep this screen open to hear the alerts. Set the steamer timer too.',saved:'Saved',nos:'Could not save',copied:'Copied',noc:'Could not copy',shop:'Shopping',prep:'Preparation',cook:'Cooking',prog:'program'},
 de:{apx:'~ ungefähre Zeit, steht nicht in deiner Anleitung. Die kcal gelten für die vorgeschlagene Portion.',kt:'Kalorien des Gerichts',about:'Etwa',kn:'Schätzung mit Durchschnittswerten für rohe Zutaten, inklusive Sauce. Je nach Marke und Stück kann es deutlich abweichen.',C:{p:'Protein',v:'Gemüse',e:'Beilage',f:'Dessert'},PN:{P1:'Gemüse mit kurzer Garzeit',P2:'Gemüse mit langer Garzeit',P3:'Fisch',P4:'Reis, Getreide, Hülsenfrüchte',P5:'weisses Fleisch'},y:' und ',con:', ',loc:'de-CH',
  h1:'Was dämpfst du heute?',clear:'Leeren',undo:'Rückgängig',ing:'Zutaten',save:'Rezept speichern',copy:'Mit Einkaufsliste kopieren',when:'Wann was hineinkommt',step:'Garen Schritt für Schritt',before:'Bevor du anfängst',sauce:'Sauce',extra:'Auf dem Teller dazugeben, ohne Dampf',mine:'Deine gespeicherten Rezepte',src:'Woher die Zeiten stammen',
  srcp:'Zeiten, Programme und Schnittarten stammen aus der Tabelle in deiner Anleitung der Convenient Series Deluxe. Für Fleisch und Fisch nehme ich immer die längste Zeit. Für alles andere nehme ich die kürzeste, wenn du wenig kochst. Die Anleitung sagt nicht, welches Programm für Mischungen gilt: Ich nehme das der Zutat mit der längsten Garzeit, und du stellst die Minuten mit + und - ein. Zutaten mit ~ stehen nicht in der Anleitung, ihre Zeiten sind Schätzungen von mir. Die übrigen Programme kommen in den Rezepten nicht vor: P6 taut auf, P7 wärmt auf und P8 hält warm. Portionen, Saucen und Kombinationen sind meine Vorschläge.',
@@ -286,9 +294,23 @@ de:{apx:'~ ungefähre Zeit, steht nicht in deiner Anleitung. Die kcal gelten fü
  w1:n=>`${n}: Das ist mehr, als die Tabelle der Anleitung vorsieht. Plane mehr Zeit ein und prüfe, ob alles gar ist.`,w2:n=>`${n}: Kann auf das Essen darunter tropfen. Nimm besser einen tieferen Korb.`,w3:(t,n)=>`In Korb ${t} kommt Essen neben halb Gegartes (${n}). Besser trennen.`,
  none:'Noch keine Zutaten.',del:'Löschen',nosave:'Noch nichts gespeichert. Stelle ein Gericht zusammen und tippe auf Rezept speichern. Die Rezepte bleiben auf diesem Gerät.',less:'Weniger',more:'Mehr',out:'Entfernen',auto:'Automatisch',swap:'Tauschen gegen:',
  ready:'Fertig, guten Appetit',allin:h=>`Alles drin. Fertig um ${h}`,next:m=>`Nächster Korb in ${m} Min.`,noing:'Keine Zutaten',noprog:'Kein Programm, Zeit von Hand',stop:'Beenden',go:'Kochen starten',
- now:t=>`In Korb ${t} geben`,done:'Ist drin',latenow:n=>`Kommt erst jetzt hinein (+${n} Min.)`,ontime:'War schon rechtzeitig drin',added:n=>`${n} Min. zum Plan hinzugefügt. Stelle sie auch am Dampfgarer mit + ein.`,rmsg:'Zufällige Kombination. Für eine andere nochmals tippen.',lmsg:'Rezept geladen. Ändere, was du willst.',undone:'Rückgängig gemacht.',cleared:'Dampfgarer leer. Wähle Zutaten.',ended:'Kochen beendet.',began:'Lass diesen Bildschirm offen, damit du die Signale hörst. Stelle auch den Timer am Dampfgarer.',saved:'Gespeichert',nos:'Speichern nicht möglich',copied:'Kopiert',noc:'Kopieren nicht möglich',shop:'Einkauf',prep:'Vorbereitung',cook:'Garen',prog:'Programm'}};
+ adj:'Restliche Minuten anpassen',adjd:'Uhr angepasst. Ändere die Zeit auch am Dampfgarer.',more5:'Noch nicht gar: 5 Min. mehr',ih:'Die App immer zur Hand',ino:'Nicht jetzt',iyes:'Installieren',iok:'Verstanden',i1:'Füge sie zum Startbildschirm hinzu. Sie öffnet im Vollbild und funktioniert offline.',i2:s=>`Um sie zum Startbildschirm hinzuzufügen, tippe im Browser auf Teilen ${s} und wähle <b>Zum Home-Bildschirm</b>.`,i3:'Um sie zum Startbildschirm hinzuzufügen, öffne das Browsermenü ⋮ und wähle <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>.',now:t=>`In Korb ${t} geben`,done:'Ist drin',latenow:n=>`Kommt erst jetzt hinein (+${n} Min.)`,ontime:'War schon rechtzeitig drin',added:n=>`${n} Min. zum Plan hinzugefügt. Stelle sie auch am Dampfgarer mit + ein.`,rmsg:'Zufällige Kombination. Für eine andere nochmals tippen.',lmsg:'Rezept geladen. Ändere, was du willst.',undone:'Rückgängig gemacht.',cleared:'Dampfgarer leer. Wähle Zutaten.',ended:'Kochen beendet.',began:'Lass diesen Bildschirm offen, damit du die Signale hörst. Stelle auch den Timer am Dampfgarer.',saved:'Gespeichert',nos:'Speichern nicht möglich',copied:'Kopiert',noc:'Kopieren nicht möglich',shop:'Einkauf',prep:'Vorbereitung',cook:'Garen',prog:'Programm'}};
 TI.es=Object.fromEntries(Object.keys(I).map(k=>[k,[I[k][0],I[k][8]]]));TS.es=Object.fromEntries(Object.keys(S).map(k=>[k,[...S[k]]]));TX.es=Object.fromEntries(Object.keys(X).map(k=>[k,X[k].slice(0,2)]));TR.es=R.map(r=>r[0]);
 let lang='de',t$=T.de;
+// invitación a poner la app en la pantalla de inicio
+let bip=null;
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),droid=/Android/.test(ua),KI='vaporera-invite';
+const shareIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
+function inviteText(){$('itx').innerHTML=bip?t$.i1:ios?t$.i2(shareIcon):t$.i3;$('iyes').textContent=bip?t$.iyes:t$.iok;$('ino').hidden=!bip}
+function invite(){
+  let until=0;try{until=+localStorage.getItem(KI)||0}catch(e){}
+  if(navigator.standalone||matchMedia('(display-mode: standalone)').matches||run||Date.now()<until||!(bip||ios||droid))return;
+  inviteText();$('inst').hidden=false;
+}
+function hideInvite(days){$('inst').hidden=true;try{localStorage.setItem(KI,Date.now()+days*864e5)}catch(e){}}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;invite()});
+addEventListener('appinstalled',()=>hideInvite(3650));
+setTimeout(invite,2500);
 function setLang(l){
   lang=T[l]?l:'de';t$=T[lang];document.documentElement.lang=lang;
   for(const k in I)[I[k][0],I[k][8]]=TI[lang][k];
@@ -296,6 +318,7 @@ function setLang(l){
   for(const k in X)[X[k][0],X[k][1]]=TX[lang][k];
   R.forEach((r,i)=>r[0]=TR[lang][i]);
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t$[e.dataset.t]);
+  inviteText();
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang==lang));
 }
 let st,hist=[],tab='p',sel=null,saved=[],run=0,plan,ack=1,ac,ring=0,rung=0;
@@ -409,14 +432,15 @@ function editor(){
   <p>${t$.swap}</p><div class="scroll">${alt.map(k=>`<button data-sw="${k}">${I[k][0]}</button>`).join('')}</div>`;
 }
 function tick(){
-  const{tot,prog,steps}=plan;let el=-1;$('pg').hidden=!prog;$('pn').textContent=prog;
+  const{tot,prog,steps}=plan;let el=-1;$('pg').hidden=!prog;$('adj').hidden=!run;$('pn').textContent=prog;
   if(run){el=(Date.now()-run)/6e4;const left=Math.max(0,Math.ceil(tot*60-el*60));
     $('clock').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
-    const nx=steps.find(s=>s[0]>el);
+    const nx=steps.slice(ack).find(s=>s[0]>el);
     $('scr').textContent=!nx?t$.ready:nx[0]==tot?t$.allin(new Date(run+tot*6e4).toLocaleTimeString(t$.loc,{hour:'2-digit',minute:'2-digit'})):t$.next(Math.max(1,Math.ceil(nx[0]-el)));
     const done=steps.filter(s=>s[0]<=el).length;
     if(done>ack)popup();
   }else{$('clock').textContent=tot?tot+' min':'0 min';$('scr').textContent=!tot?t$.noing:prog?'':t$.noprog}
+  if(run)el=Math.max(el,steps[ack-1]?.[0]??0); // lo ya agregado sigue adentro aunque atrases el reloj
   $('go').textContent=run?t$.stop:t$.go;
   document.querySelectorAll('.tray').forEach(t=>t.classList.toggle('wait',t.dataset.at===''||(run>0&&+t.dataset.at>el)));
   const li=[...$('steps').children],cur=li.filter(l=>+l.dataset.m<=el).length-1;
@@ -437,12 +461,18 @@ function popup(){
   $('pmini').hidden=end;$('pmini').innerHTML=[3,2,1].map(t=>`<i class="${tr.includes(t)?'on':''}">${t}</i>`).join('');
   $('pfood').innerHTML=it.map(i=>`<div>${svg(i.id)}<span>${I[i.id][0]}<small>${amt(i)}</small></span></div>`).join('');
   $('ptx').textContent=p[1];
-  $('pbtn').innerHTML=end?`<button class="main" data-ok="end">${t$.stop}</button>`:late?`<button class="main" data-ok="late">${t$.latenow(late)}</button><button data-ok="1">${t$.ontime}</button>`:`<button class="main" data-ok="1">${t$.done}</button>`;
+  $('pbtn').innerHTML=end?`<button class="main" data-ok="end">${t$.stop}</button><button data-ok="more">${t$.more5}</button>`:late?`<button class="main" data-ok="late">${t$.latenow(late)}</button><button data-ok="1">${t$.ontime}</button>`:`<button class="main" data-ok="1">${t$.done}</button>`;
   if(!$('pop').open)$('pop').showModal();
   if(!ring){rung=0;beep();ring=setInterval(()=>++rung>60?quiet():beep(),3000);if(!ring)ring=1}
 }
+// corre el reloj: + suma tiempo restante, - lo acorta
+function shift(m){
+  if(!run)return;const left=plan.tot-(Date.now()-run)/6e4,to=Math.min(plan.tot+30,Math.max(0,left+m));
+  run+=Math.round((to-left)*6e4);say(t$.adjd);tick();keep();
+}
 function confirmStep(how){
   const p=plan.steps[ack];quiet();$('pop').close();$('pop').dataset.k='';
+  if(how=='more'){run=Date.now()-(plan.tot-5)*6e4;say(t$.adjd);tick();keep();return}
   if(how=='end'){run=0;say(t$.ended);draw();return}
   if(how=='late'){const l=Math.floor((Date.now()-run)/6e4-p[0]);run+=l*6e4;say(t$.added(l))}
   ack++;keep();tick();
@@ -452,6 +482,9 @@ const load=(s,t)=>edit(()=>{st=JSON.parse(JSON.stringify(s));sel=null;say(t)});
 document.addEventListener('click',e=>{
   if(run)sound();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.ok)return confirmStep(d.ok);
+  if(b.id=='ino')return hideInvite(14);
+  if(b.id=='iyes'){if(bip){bip.prompt();bip=null}return hideInvite(14)}
+  if(d.m)return shift(+d.m);
   if(d.lang){setLang(d.lang);say(run?t$.began:t$.hint);draw()}
   else if(d.r){if(d.r=='x'){const pk=(c,n)=>Object.keys(I).filter(k=>I[k][1]==c).sort(()=>Math.random()-.5).slice(0,n);
       load(mk([...pk('p',1),...pk('v',2),...pk('e',1)].join(' '),Object.keys(S)[Math.random()*6|0],''),t$.rmsg)}
@@ -469,7 +502,7 @@ document.addEventListener('click',e=>{
   else if(d.d){saved.splice(d.d,1);draw()}
   else if(b.id=='undo'){if(lock())return;st=JSON.parse(hist.pop());sel=null;say(t$.undone);draw()}
   else if(b.id=='clear')edit(()=>{st.items=[];st.x=[];sel=null;say(t$.cleared)});
-  else if(b.id=='go'){if(run){run=0;say(t$.ended)}else{run=Date.now();sel=null;ack=1;sound();beep(1);say(t$.began)}draw()}
+  else if(b.id=='go'){if(run){run=0;say(t$.ended)}else{$('inst').hidden=true;run=Date.now();sel=null;ack=1;sound();beep(1);say(t$.began)}draw()}
   else if(b.id=='save'){if(!st.items.length)return;const j=JSON.stringify(st);if(!saved.some(s=>JSON.stringify(s)==j))saved.push(JSON.parse(j));draw();b.textContent=keep()?t$.saved:t$.nos;setTimeout(()=>b.textContent=t$.save,1800)}
   else if(b.id=='copy'){const t=`${plan.name}\n${$('ktot').textContent}, ${plan.tot} min${plan.prog?`, ${t$.prog} ${plan.prog}`:''}\n\n${t$.shop}\n${plan.L.map(i=>`- ${I[i.id][0]}: ${amt(i)}`).concat(st.x.map(k=>`- ${X[k][0]}: ${X[k][1]}`)).join('\n')}\n- ${t$.sauce}, ${S[st.s][0]}: ${S[st.s][1]}\n\n${t$.prep}\n${plan.L.map(i=>`- ${I[i.id][0]}: ${low(I[i.id][8])}`).join('\n')}\n\n${t$.cook}\n${plan.steps.map(s=>`Min ${s[0]}: ${s[1]}`).join('\n')}`;
     const r=m=>{b.textContent=m;setTimeout(()=>b.textContent=t$.copy,1800)};
