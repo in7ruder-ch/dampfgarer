@@ -1,6 +1,6 @@
 # Dampfgarer
 
-Recetario interactivo en alemán para la vaporera Tefal Convenient Series Deluxe.
+Recetario interactivo para la vaporera Tefal Convenient Series Deluxe, en alemán, español e inglés.
 
 - Elegís ingredientes y la app arma las tres bandejas, los tiempos, el programa y los pasos.
 - Avisa con sonido, vibración (Android) y un popup cuando toca agregar algo.
