@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Rezepte aus dem Dampfgarer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffd43b"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#22102a">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dampfgarer">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/icon-192.png">
+<style>
+@font-face{font-family:Figtree;src:url(/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Gabarito;src:url(/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffd43b,#22102a);--ink:light-dark(#2c1233,#fbeefa);--paper:light-dark(#fffdf4,#331b3d);--line:light-dark(#2c123326,#ffffff2b);--soft:light-dark(#5e4666,#d3bbda);--red:light-dark(#d22f16,#ff7a5c);--on:light-dark(#fff,#22102a);--sel:light-dark(#2c1233,#ffd43b);--onsel:light-dark(#fff,#22102a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Gabarito,Figtree,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,46px)}h2{font-size:26px}h3{font-size:19px}p{margin:0}
+.band{padding:24px max(16px,4vw)}.in{max-width:1160px;margin:auto}
+button{font:600 16px/1.2 Figtree,sans-serif;color:inherit;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button[aria-pressed=true],.main{background:var(--sel);color:var(--onsel);border-color:var(--sel)}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px}.scroll>*{flex:none}
+.soft{color:var(--soft);font-size:15px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding-bottom:28px}.langs{display:flex;justify-content:flex-end;gap:8px;margin-bottom:6px}.langs button{position:relative;min-width:26px;min-height:24px;padding:2px 5px;font-size:13px;border-radius:7px}.langs button::after{content:'';position:absolute;inset:-10px -4px}.cols{display:grid;gap:24px;margin-top:12px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}}
+.pot{max-width:460px;margin:8px auto 0;width:100%}
+.lid{height:34px;margin:18px 30px 0;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(100deg,#dfe7ea,#fff 35%,#b9c5ca);border:2px solid #7d8a90;border-bottom-width:5px;position:relative}
+.lid::before{content:"";position:absolute;left:50%;top:-17px;width:54px;height:17px;margin-left:-27px;border-radius:8px 8px 3px 3px;background:#fff;border:2px solid #7d8a90}
+.tray{position:relative;margin:0 26px;min-height:92px;padding:8px 10px 14px;color:#2c1233;background:linear-gradient(95deg,#a9b4b9,#f4f7f8 22%,#d3dbde 48%,#fbfcfc 70%,#98a4aa);border:2px solid #7d8a90;border-top:5px solid #c3cdd1;border-bottom:6px double #7d8a90;transition:opacity .3s}
+.tray::before,.tray::after{content:"";position:absolute;top:8px;width:26px;height:16px;background:#fff;border:2px solid #7d8a90}
+.tray::before{left:-27px;border-radius:8px 0 0 8px}.tray::after{right:-27px;border-radius:0 8px 8px 0}
+.thead{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+.thead b{font-weight:700}.thead span{background:#2c1233;color:#fff;border-radius:99px;padding:1px 9px;white-space:nowrap}
+.thead span.late{background:#d22f16}
+.foods{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.food{display:flex;align-items:center;gap:4px;background:#fffdf4;border-color:#2c12334d;color:#2c1233;padding:2px 9px 2px 3px;font-size:14px;text-align:left}
+.food svg{width:36px;height:36px;flex:none}.food[aria-pressed=true]{background:#2c1233;color:#fff}
+.food small{font-size:13px;font-weight:400}.food .n{font:800 18px/1 Gabarito,Figtree,sans-serif}
+.void{font-size:14px;color:#4b5358;padding:10px 0}
+.wait{opacity:.5}
+.base{margin:0 14px;padding:12px 16px 14px;background:linear-gradient(#fff,#dfe3e4);border:2px solid #7d8a90;border-bottom:10px solid #4c4f54;border-radius:6px 6px 34px 34px}
+.scr{background:#191420;color:#fff;border-radius:10px;padding:12px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.scr .big{font-size:34px;white-space:nowrap;font-variant-numeric:tabular-nums}.scr p:empty{display:none}.scr p{flex:1 0 100%;font-size:17px;font-weight:600;line-height:1.25}.scr p::first-letter{text-transform:uppercase}
+.pg{display:flex;align-items:center;gap:8px;background:#ffd43b;color:#2c1233;border-radius:8px;padding:5px 12px;font-size:15px;font-weight:700}.pg span{display:block}.pg span::first-letter{text-transform:uppercase}
+.ctl{justify-content:center;margin-top:12px}
+.edit{background:var(--paper);border-radius:16px;padding:14px;margin-top:12px;display:grid;gap:10px}
+.pick{background:var(--paper);border-radius:20px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;margin-top:8px}
+.ing{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;font-size:14px;background:transparent}
+.ing svg{width:46px;height:46px}.ing small{font-weight:400;font-size:13px}
+.bal{margin-top:14px;padding-top:12px;border-top:1.5px solid var(--line)}
+.warn{color:var(--red);font-weight:600;font-size:15px;margin-top:8px}
+</style>
+<section class="band top"><div class="in">
+<div class="langs" role="group" aria-label="Idioma, language, Sprache"><button data-lang="es" aria-label="Español">ES</button><button data-lang="en" aria-label="English">EN</button><button data-lang="de" aria-pressed="true" aria-label="Deutsch">DE</button></div>
+<h1 data-t="h1">Was dämpfst du heute?</h1>
+<div class="scroll" id="pres" aria-label="Recetas de base"></div>
+<div class="cols">
+<div>
+  <div class="pot">
+    <div class="lid"></div><div id="trays"></div>
+    <div class="base"><div class="scr"><div class="big" id="clock"></div><div class="pg" id="pg"><span data-t="prog"></span><b class="big" id="pn"></b></div><p id="scr"></p></div></div>
+  </div>
+  <div class="row ctl"><button class="main" id="go">Empezar a cocinar</button><button id="undo" data-t="undo">Deshacer</button><button id="clear" data-t="clear">Vaciar</button></div>
+  <div class="edit" id="edit" hidden></div>
+  <p class="soft" id="msg" role="status" style="text-align:center;margin-top:10px">Tocá un alimento de la bandeja para cambiarlo, moverlo o ajustar la cantidad.</p>
+</div>
+<div class="pick">
+  <h2 data-t="ing">Ingredientes</h2>
+  <div class="row" style="margin-top:10px" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+  <div class="bal"><p id="bal"></p><p class="soft" data-t="apx" style="margin-top:6px"></p><div id="warns"></div></div>
+</div>
+</div></div></section>
+
+<style>
+.recipe{background:var(--paper)}.recipe .cols{margin-top:18px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:end}
+.head h2{font-size:clamp(26px,4.5vw,38px);max-width:22ch}
+.bars{display:grid;gap:7px;margin-top:12px}
+.bar{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.track{height:28px;background:var(--line);border-radius:6px;position:relative;overflow:hidden}
+.track i{position:absolute;inset:0 0 0 auto;border-radius:6px;background:#ffb81c;color:#2c1233;font:700 13px/28px Figtree,sans-serif;padding-left:8px;white-space:nowrap}
+.bar.k{grid-template-columns:112px minmax(0,1fr) 36px}.k .track{height:20px}.k .track i{inset:0 auto 0 0;padding:0}.k b{text-align:right}
+.track i.r{background:#ff8f76}.track i.v{background:#8ccf5a}
+ol,ul{margin:10px 0 0;padding:0;list-style:none}
+#steps li{display:grid;grid-template-columns:68px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1.5px solid var(--line)}
+#steps b{font:800 18px/1.3 Gabarito,sans-serif}#steps li.now{background:#ffd43b;color:#2c1233;margin-inline:-10px;padding-inline:10px;border-radius:10px}#steps li.done{opacity:.5}
+.plain li{padding:8px 0;border-top:1.5px solid var(--line)}
+.sec{margin-top:28px}.sec:first-child{margin-top:0}
+</style>
+<section class="band recipe"><div class="in">
+<div class="head"><h2 id="name"></h2><div class="row"><button id="save" data-t="save">Guardar receta</button><button id="copy" data-t="copy">Copiar con lista de compras</button></div></div>
+<div class="cols">
+<div>
+  <div class="sec"><h3 data-t="when">Cuándo entra cada cosa</h3><div class="bars" id="bars"></div></div>
+  <div class="sec"><h3 data-t="step">Cocción paso a paso</h3><ol id="steps"></ol></div>
+</div>
+<div>
+  <div class="sec"><h3 data-t="before">Antes de empezar</h3><ul class="plain" id="prep"></ul></div>
+  <div class="sec"><h3 data-t="sauce">Salsa</h3><div class="row" id="sauces" style="margin-top:10px"></div><p id="sauce" style="margin-top:10px"></p></div>
+  <div class="sec"><h3 data-t="kt"></h3><p class="big" id="ktot" style="font-size:40px;margin-top:8px"></p><div class="bars" id="kbars"></div><p class="soft" data-t="kn" style="margin-top:10px"></p></div>
+  <div class="sec"><h3 data-t="extra">Para sumar en el plato, sin vapor</h3><div class="row" id="extras" style="margin-top:10px"></div></div>
+</div>
+</div></div></section>
+
+<section class="band"><div class="in">
+<h2 data-t="mine">Tus recetas guardadas</h2><div class="row" id="saved" style="margin-top:12px"></div>
+<details style="margin-top:24px"><summary style="cursor:pointer;font-weight:700;min-height:44px" data-t="src">De dónde salen los tiempos</summary>
+<p style="max-width:68ch" data-t="srcp">Tiempos, modos y cortes vienen de la tabla de tu manual Convenient Series Deluxe. Para carnes y pescados uso siempre el tiempo más largo del rango. Para el resto, uso el más corto si cocinás poca cantidad. El manual no dice qué programa elegir al mezclar: tomo el del alimento que más tarda y vos ajustás los minutos con + y -. Los ingredientes con ~ no están en el manual y sus tiempos son estimaciones mías. Los otros programas no entran en las recetas: P6 descongela, P7 recalienta y P8 mantiene caliente. Las porciones, las salsas y las combinaciones son sugerencias mías.</p></details>
+</div></section>
+
+<style>
+dialog{border:0;border-radius:22px;padding:22px;width:min(420px,calc(100vw - 32px));max-height:90vh;overflow:auto;background:var(--paper);color:var(--ink);box-shadow:0 12px 50px #0008}
+dialog::backdrop{background:#22102acc}dialog h2{font-size:30px}
+#pin{display:flex;gap:16px;align-items:center;margin:16px 0}
+.mini{flex:none;width:92px;display:grid;gap:4px}.mini i{font:800 18px/34px Gabarito,Figtree,sans-serif;text-align:center;border-radius:6px;background:var(--line)}.mini i.on{background:#ffd43b;color:#2c1233;outline:3px solid var(--red)}
+#pfood{display:grid;gap:8px;font-size:18px;font-weight:700;line-height:1.2}#pfood div{display:flex;gap:10px;align-items:center}#pfood svg{width:54px;height:54px;flex:none}#pfood small{display:block;font-weight:400;font-size:15px}
+#pbtn{display:grid;gap:8px;margin-top:16px}#pbtn button{min-height:52px;font-size:18px}
+</style>
+<dialog id="pop" aria-labelledby="pt"><h2 id="pt"></h2><div id="pin"><div class="mini" id="pmini"></div><div id="pfood"></div></div><p id="ptx"></p><div id="pbtn"></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),K='vaporera1';
+// id:[nombre,cat,cantidad,unidad,ref manual,min,max,modo,corte,flags(c=crudo animal,b=bol)]
+const I={
+salmon:['Salmón','p',180,'g',600,15,20,3,'En filete, descongelado del todo','c'],
+blanco:['Pescado blanco','p',200,'g',550,15,20,3,'En filete, descongelado del todo','c'],
+langos:['Langostinos','p',150,'g',200,15,20,3,'Descongelados y pelados','c'],
+gambas:['Gambas','p',150,'g',200,20,25,3,'Descongeladas y peladas','c'],
+pechuga:['Pechuga de pollo','p',180,'g',300,20,25,5,'Deshuesada, de unos 2,5 cm de espesor','c'],
+muslos:['Muslos de pollo','p',2,'u',3,30,35,5,'Enteros, descongelados del todo','c'],
+duros:['Huevos duros','p',3,'u',6,15,20,0,'Enteros, con cáscara',''],
+blandos:['Huevos pasados por agua','p',2,'u',6,12,12,0,'Enteros, con cáscara',''],
+brocoli:['Brócoli','v',250,'g',500,25,30,2,'En ramilletes pequeños',''],
+zanahoria:['Zanahorias','v',150,'g',300,22,27,1,'En rodajas finas de 3 mm',''],
+zucchini:['Zucchini','v',250,'g',600,20,20,1,'En rodajas',''],
+pimiento:['Pimientos','v',150,'g',250,20,25,1,'En cuartos',''],
+champi:['Champiñones','v',200,'g',500,15,20,1,'En rodajas',''],
+espinaca:['Espinaca fresca','v',150,'g',300,15,20,1,'Lavada',''],
+espinacac:['Espinaca congelada','v',150,'g',300,20,25,1,'Directo del freezer',''],
+berenjena:['Berenjena','v',200,'g',400,15,20,1,'En rodajas de 1 cm',''],
+chaucha:['Chauchas','v',200,'g',450,35,40,2,'Sin las puntas',''],
+chauchac:['Chauchas congeladas','v',200,'g',400,30,35,2,'Directo del freezer',''],
+coliflor:['Coliflor','v',300,'g',600,40,45,2,'En ramilletes pequeños',''],
+esparrago:['Espárragos','v',200,'g',500,30,35,2,'Sin la base dura',''],
+puerro:['Puerros','v',200,'g',500,35,40,2,'Bien lavados, en trozos',''],
+repollo:['Repollo','v',200,'g',600,30,35,2,'Con las hojas separadas',''],
+endibia:['Endibias','v',2,'u',4,20,25,1,'Cortadas en 2',''],
+papa:['Papas','e',300,'g',600,35,40,2,'En rodajas de 0,5 a 1 cm',''],
+arroz:['Arroz','e',125,'g',125,35,40,4,'Lavado, en el bol de arroz con agua','b'],
+semola:['Sémola','e',125,'g',125,10,15,1,'Sémola media, en el bol de arroz con agua','b'],
+arveja:['Arvejas congeladas','e',150,'g',300,30,35,2,'Directo del freezer, en el bol de arroz','b'],
+manzana:['Manzanas','f',2,'u',4,25,25,0,'En cuartos',''],
+banana:['Bananas','f',2,'u',4,10,15,0,'Enteras',''],
+trucha:["Trucha", "p", 180, "g", 600, 15, 20, 3, "En filete, descongelada del todo", "ca"],
+mejillon:["Mejillones", "p", 500, "g", 1000, 10, 15, 3, "Frescos y bien lavados. Tirá los crudos que no se cierren al golpearlos y los que no se abran al cocinarse", "ca"],
+pavo:["Pechuga de pavo", "p", 180, "g", 300, 20, 25, 5, "Deshuesada, de unos 2,5 cm de espesor", "ca"],
+tofu:["Tofu firme", "p", 200, "g", 400, 10, 15, 1, "En cubos de 2 cm", "a"],
+salchicha:["Salchichas de Viena", "p", 2, "u", 4, 10, 15, 0, "Ya cocidas, enteras y pinchadas", "a"],
+hinojo:["Hinojo", "v", 200, "g", 400, 25, 30, 2, "En láminas de 1 cm", "a"],
+bruselas:["Repollitos de Bruselas", "v", 200, "g", 400, 25, 30, 2, "Cortados al medio", "a"],
+remolacha:["Remolacha", "v", 200, "g", 400, 40, 45, 2, "Pelada, en rodajas de 0,5 a 1 cm", "a"],
+acelga:["Acelga", "v", 200, "g", 400, 15, 20, 1, "Lavada, con los tallos en trozos chicos", "a"],
+pakchoi:["Pak choi", "v", 200, "g", 400, 10, 15, 1, "Cortado al medio", "a"],
+cebolla:["Cebolla", "v", 100, "g", 300, 20, 25, 1, "En gajos finos", "a"],
+batata:["Batata", "e", 300, "g", 600, 30, 35, 2, "En rodajas de 1 cm", "a"],
+calabaza:["Calabaza", "e", 300, "g", 600, 20, 25, 2, "En cubos de 2 cm", "a"],
+choclo:["Choclo", "e", 1, "u", 3, 25, 30, 2, "Entero o cortado en 2", "a"],
+quinoa:["Quinoa", "e", 100, "g", 100, 30, 35, 4, "Lavada, en el bol de arroz con agua", "ba"],
+dumpling:["Dumplings congelados", "e", 8, "u", 12, 12, 15, 0, "Directo del freezer, separados entre sí. Si el paquete pide más tiempo, seguí el paquete", "ma"],
+pera:["Peras", "f", 2, "u", 4, 20, 25, 0, "En cuartos", "a"],
+ciruela:["Ciruelas", "f", 4, "u", 8, 10, 15, 0, "Al medio y sin carozo", "a"]};
+const P='<path d="',D={ // dibujos 40x40
+salmon:'<path d="M4 26Q8 10 24 9q12 1 12 9-2 11-16 13T4 26z" fill="#ff8a65"/><path d="M12 28q-1-9 6-17M20 30q-1-10 5-20M28 27q0-8 3-15" stroke="#ffd0bd" stroke-width="2" fill="none"/>',
+blanco:'<path d="M3 21Q14 8 27 20l9-8v18l-9-7Q14 34 3 21z" fill="#9cc3d6"/><circle cx="10" cy="19" r="2" fill="#2c1233"/><path d="M17 15q4 6 0 12" stroke="#5e8ea5" stroke-width="2" fill="none"/>',
+langos:'<path d="M30 9Q10 6 9 21t17 11" stroke="#f0633c" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M12 13l6 4M8 21h7M12 29l5-4" stroke="#ffc1a8" stroke-width="2"/><path d="M30 9l7-5M31 11l7 1" stroke="#c43d1b" stroke-width="2"/>',
+pechuga:'<path d="M7 22Q8 8 23 7q13 2 11 14-3 12-15 12T7 22z" fill="#f7c9a4"/><path d="M14 19q6-6 13-5M14 25q8-4 14-3" stroke="#d9996a" stroke-width="2" fill="none"/>',
+muslos:'<path d="M27 27l7 7" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M27 27l7 7" stroke="#cbb9a5" stroke-width="2" stroke-linecap="round"/><path d="M6 16Q8 4 20 7t10 21Q8 32 6 16z" fill="#d98a4e"/><path d="M11 15q2-5 7-4" stroke="#f3bd8b" stroke-width="3" fill="none" stroke-linecap="round"/>',
+duros:'<ellipse cx="20" cy="21" rx="12" ry="15" fill="#fff" stroke="#c9b9a6" stroke-width="2"/><circle cx="20" cy="24" r="7" fill="#ffb81c"/>',
+blandos:'<ellipse cx="20" cy="21" rx="12" ry="15" fill="#e9b98d"/><path d="M14 15q2-5 6-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
+brocoli:'<path d="M17 20h7l2 15H15z" fill="#a6cf6a"/><g fill="#3f9142"><circle cx="11" cy="17" r="7"/><circle cx="20" cy="11" r="8"/><circle cx="29" cy="17" r="7"/><circle cx="20" cy="20" r="6"/></g>',
+zanahoria:'<path d="M9 14q6-6 12 0L8 35q-4 1-3-3z" transform="rotate(12 14 20) translate(5)" fill="#ff8a1f"/><path d="M23 13l3-10M25 14l9-7M26 16l10 0" stroke="#3f9142" stroke-width="3" stroke-linecap="round"/>',
+zucchini:'<path d="M8 32L30 10" stroke="#3f8f46" stroke-width="12" stroke-linecap="round"/><path d="M8 30L28 10" stroke="#8fce70" stroke-width="2"/><path d="M32 8l4-4" stroke="#6d7f34" stroke-width="5"/>',
+pimiento:'<path d="M20 12Q8 6 7 18t9 17q4-2 8 0 9-5 9-17T20 12z" fill="#e2361d"/><path d="M20 13q0-6 4-9" stroke="#3f9142" stroke-width="4" fill="none"/><path d="M12 17v8" stroke="#ff9a85" stroke-width="3" stroke-linecap="round"/>',
+champi:'<path d="M15 20h10v11q-5 5-10 0z" fill="#f3e5d3"/><path d="M4 21Q6 6 20 6t16 15z" fill="#b98a63"/><path d="M11 15q3-5 8-5" stroke="#e3c3a4" stroke-width="3" fill="none" stroke-linecap="round"/>',
+espinaca:'<path d="M20 36V14" stroke="#2f7d3b" stroke-width="3"/><path d="M20 28Q4 24 8 8q14 2 12 20zM20 28q14-4 13-18-13 2-13 18z" fill="#45a24a"/>',
+berenjena:'<path d="M27 12q8 8-3 18T6 30t8-15 13-3z" fill="#5b2a82"/><path d="M24 14q3-8 11-9l-4 11z" fill="#4c9a4a"/><path d="M12 24q2-5 6-7" stroke="#a77bd0" stroke-width="3" fill="none" stroke-linecap="round"/>',
+chaucha:'<path d="M5 28Q18 28 30 6M11 35q14-3 24-22" stroke="#4fa548" stroke-width="5" fill="none" stroke-linecap="round"/>',
+coliflor:'<path d="M5 20q3 16 15 16t15-16z" fill="#8cc46a"/><g fill="#fff6dd" stroke="#e0d0a4"><circle cx="12" cy="17" r="7"/><circle cx="20" cy="12" r="8"/><circle cx="28" cy="17" r="7"/><circle cx="20" cy="21" r="7"/></g>',
+esparrago:'<path d="M12 36V13M20 36V9M28 36V13" stroke="#6fb04c" stroke-width="5"/><path d="M12 5l4 10H8zM20 1l4 10h-8zM28 5l4 10h-8z" fill="#3f7d3b"/>',
+puerro:'<path d="M16 20h8v15h-8z" fill="#f4f7dc" stroke="#c5d39a"/><path d="M16 20L8 4l9 5 3-6 3 6 9-5-8 16z" fill="#4c9f4b"/>',
+repollo:'<circle cx="20" cy="20" r="15" fill="#9fd070"/><path d="M20 35V12M20 28q-8-2-11-10M20 24q8-2 10-9" stroke="#eaf6c9" stroke-width="2.5" fill="none"/>',
+endibia:'<path d="M20 3q12 14 5 32H15Q8 17 20 3z" fill="#f7f5cf"/><path d="M20 3q6 8 5 15-5-4-5-15zM20 3q-6 8-5 15 5-4 5-15z" fill="#c6d95a"/>',
+papa:'<path d="M5 22Q5 9 19 9t16 12q0 12-15 12T5 22z" fill="#d3a35c"/><path d="M13 18h3M24 16h3M20 26h3" stroke="#8d6530" stroke-width="2" stroke-linecap="round"/>',
+arroz:'<path d="M7 19q3-12 13-12t13 12z" fill="#fff" stroke="#cfc4b0"/><path d="M4 19h32q-1 15-16 15T4 19z" fill="#3f86c4"/>',
+semola:'<path d="M7 19q3-12 13-12t13 12z" fill="#ffcf5c"/><path d="M4 19h32q-1 15-16 15T4 19z" fill="#d8583a"/>',
+arveja:'<path d="M3 13q17 28 34 0 0 21-17 21T3 13z" fill="#4c9f4b"/><g fill="#a2dc6c"><circle cx="12" cy="22" r="4"/><circle cx="20" cy="25" r="4.5"/><circle cx="28" cy="22" r="4"/></g>',
+manzana:'<path d="M20 13Q6 7 6 21t11 15q3-2 6 0 11-3 11-15T20 13z" fill="#e2361d"/><path d="M20 13q0-6 3-9" stroke="#6b4226" stroke-width="3" fill="none"/><path d="M23 9q5-6 10-3-3 6-10 3z" fill="#4c9f4b"/>',
+banana:'<path d="M30 5q8 22-12 29Q8 36 5 30q18-1 21-24z" fill="#ffd02e" stroke="#b98a10" stroke-width="1.5"/>'};
+const re=(id,o)=>Object.entries(o).reduce((t,[a,b])=>t.replaceAll(a,b),D[id]);
+D.trucha=re('salmon',{'#ff8a65':'#f2a08c','#ffd0bd':'#8f9a94'});D.pavo=re('pechuga',{'#f7c9a4':'#efb3a0','#d9996a':'#b9715c'});D.batata=re('papa',{'#d3a35c':'#d9693b','#8d6530':'#8a3517'});D.quinoa=re('arroz',{'#fff':'#e6cf94','#3f86c4':'#4c9a8a'});D.acelga=re('espinaca',{'#2f7d3b':'#d92f5b','#45a24a':'#2f8a3e'});
+D.mejillon='<path d="M6 30Q4 8 30 5q8 16-8 27-10 5-16-2z" fill="#2d3560"/><path d="M10 27Q12 13 28 9M15 29q9-5 14-16" stroke="#7f8cc4" stroke-width="2" fill="none"/>';
+D.tofu='<path d="M5 14l16-7 14 6-16 8z" fill="#fffaf0"/><path d="M5 14l14 7v13L5 27z" fill="#f1e4c8"/><path d="M19 21l16-8v13l-16 8z" fill="#ddcba4"/>';
+D.salchicha='<path d="M8 12q8 14 24 14M7 23q7 11 21 11" stroke="#c4532f" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M12 13q7 9 17 11" stroke="#ef9a78" stroke-width="2" fill="none" stroke-linecap="round"/>';
+D.hinojo='<path d="M14 16L9 3M20 16V2M26 16l5-13" stroke="#5fae4e" stroke-width="4" stroke-linecap="round"/><path d="M12 14h16q8 14-2 22H14Q4 28 12 14z" fill="#e8f3cf"/><path d="M16 17q-4 10 0 17M24 17q4 10 0 17" stroke="#a9c987" stroke-width="2" fill="none"/>';
+D.bruselas='<circle cx="13" cy="15" r="9" fill="#7cba4d"/><circle cx="26" cy="25" r="10" fill="#8fca5c"/><path d="M13 23V11M26 34V20M26 29q-5-1-7-6M26 27q5-1 7-6" stroke="#e4f3c2" stroke-width="2" fill="none"/>';
+D.remolacha='<path d="M18 13Q13 6 14 2M21 13q0-6 5-11" stroke="#3f9142" stroke-width="4" fill="none"/><path d="M20 12q14 0 14 11 0 8-11 11l-3 5-3-5Q6 31 6 23q0-11 14-11z" fill="#9c1f55"/><path d="M12 21q1-4 5-5" stroke="#dd6f9d" stroke-width="3" fill="none" stroke-linecap="round"/>';
+D.pakchoi='<path d="M20 22Q4 20 8 5q10 0 12 10Q22 5 32 5q4 15-12 17z" fill="#3f9a48"/><path d="M15 17h10l4 14q-9 8-18 0z" fill="#f2f8e4"/><path d="M20 12v22M15 20l-1 11M25 20l1 11" stroke="#b9d49a" stroke-width="2"/>';
+D.cebolla='<path d="M20 4q1 7 7 10 9 5 7 13-3 9-14 9T6 27q-2-8 7-13 6-3 7-10z" fill="#d98b3a"/><path d="M20 12q-10 9-4 23M20 12q10 9 4 23" stroke="#f3c587" stroke-width="2" fill="none"/>';
+D.calabaza='<path d="M20 12V4" stroke="#5d7f34" stroke-width="5"/><ellipse cx="12" cy="23" rx="9" ry="12" fill="#ee7d1a"/><ellipse cx="28" cy="23" rx="9" ry="12" fill="#ee7d1a"/><ellipse cx="20" cy="23" rx="8" ry="13" fill="#ff9d3b"/>';
+D.choclo='<path d="M20 3q9 6 8 20l-3 11H15l-3-11Q11 9 20 3z" fill="#ffc928"/><path d="M16 10v18M20 7v22M24 10v18M13 15h14M13 21h14" stroke="#d99a08" stroke-width="1.2"/><path d="M20 37Q7 33 7 17q8 5 13 20 5-15 13-20 0 16-13 20z" fill="#5fae4e"/>';
+D.dumpling='<path d="M4 28Q6 10 20 9t16 19q-16 8-32 0z" fill="#fff3da" stroke="#d6b98a" stroke-width="1.5"/><path d="M12 13l2 7M18 10l1 8M24 10l-1 8M29 14l-3 6" stroke="#d6b98a" stroke-width="2" stroke-linecap="round"/>';
+D.pera='<path d="M20 9q5 0 6 8 8 5 7 12-2 8-13 8T7 29q-1-7 7-12 1-8 6-8z" fill="#b9cf3f"/><path d="M20 10q0-5 3-8" stroke="#6b4226" stroke-width="3" fill="none"/><path d="M12 27q1-4 4-5" stroke="#e6f09a" stroke-width="3" fill="none" stroke-linecap="round"/>';
+D.ciruela='<ellipse cx="14" cy="23" rx="9" ry="11" fill="#5a3a8c"/><ellipse cx="27" cy="25" rx="9" ry="11" fill="#75489f"/><path d="M27 14q-2-6 2-10" stroke="#6b4226" stroke-width="2.5" fill="none"/><path d="M22 23q1-4 4-5" stroke="#c3a0dd" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+// kcal estimadas: por 100 g o por unidad, en crudo; salsas y extras por porción
+const KC={salmon:208,blanco:82,langos:85,gambas:85,pechuga:120,muslos:240,duros:72,blandos:72,brocoli:34,zanahoria:41,zucchini:17,pimiento:28,champi:22,espinaca:23,espinacac:29,berenjena:25,chaucha:31,chauchac:31,coliflor:25,esparrago:20,puerro:61,repollo:25,endibia:20,papa:77,arroz:360,semola:360,arveja:77,manzana:95,banana:105,trucha:140,mejillon:22,pavo:110,tofu:130,salchicha:135,hinojo:31,bruselas:43,remolacha:43,acelga:19,pakchoi:13,cebolla:40,batata:86,calabaza:40,choclo:100,quinoa:368,dumpling:45,pera:100,ciruela:30};
+const KS={limon:125,yogur:90,curry:95,chimi:245,soja:55,tahini:180},KX={garbanzo:190,atun:120,palta:160,tomate:20,verde:5,aceituna:45,nuez:130,feta:105,lenteja:140,pan:125};
+const kc=(id,q)=>Math.round(KC[id]*(I[id][3]=='u'?q:q/100)/5)*5;
+D.gambas=D.langos;D.espinacac=D.espinaca;D.chauchac=D.chaucha;
+const svg=id=>`<svg viewBox="0 0 40 40" aria-hidden="true">${D[id]}</svg>`;
+const S={limon:['Limón y oliva','1 cda de aceite de oliva, jugo de medio limón, sal, pimienta y eneldo o perejil. Mezclá y echala al servir.'],
+yogur:['Yogur y ajo','4 cdas de yogur natural, medio ajo rallado, jugo de medio limón, 1 cdta de aceite de oliva y sal.'],
+curry:['Curry','4 cdas de yogur natural, 1 cdta de curry, 1 cdta de aceite de oliva, unas gotas de limón y sal.'],
+chimi:['Chimichurri','2 cdas de perejil picado, 1 ajo, 1 cdta de orégano, ají molido, 2 cdas de aceite de oliva, 1 cda de vinagre y sal.'],
+soja:['Soja y jengibre','1 cda de salsa de soja, 1 cdta de aceite de sésamo, jengibre rallado y jugo de media lima.'],
+tahini:['Tahini','2 cdas de tahini, jugo de medio limón, 2 a 3 cdas de agua tibia y una pizca de sal.']};
+const X={garbanzo:['Garbanzos de lata','150 g, escurridos y enjuagados','p'],atun:['Atún de lata','1 lata, escurrida','p'],palta:['Palta','media, en láminas',''],tomate:['Tomate','1, en cubos',''],verde:['Hojas verdes','un puñado',''],aceituna:['Aceitunas','8 a 10',''],nuez:['Nueces','un puñado chico',''],feta:['Feta','40 g, desmenuzado',''],lenteja:['Lentejas de lata','150 g, escurridas y enjuagadas','p'],pan:['Pan','1 rebanada, unos 50 g','']};
+const R=[['Salmón, papas y brócoli','salmon papa brocoli','limon',''],['Pollo, arroz y zanahoria','muslos arroz zanahoria','soja',''],['Pescado, espinaca y champiñones','blanco espinaca champi','limon','garbanzo'],['Gambas, verduras y sémola','gambas pimiento zucchini semola','chimi',''],['Niçoise tibia','papa chaucha duros','limon','atun tomate aceituna'],['Pechuga, pimiento y berenjena','pechuga pimiento berenjena','yogur','garbanzo'],['Coliflor, arvejas y curry','coliflor arveja','curry','garbanzo'],['Tofu, pak choi y quinoa','tofu pakchoi quinoa','soja',''],['Trucha, hinojo y batata','trucha hinojo batata','limon','']];
+const PN={P1:'verduras de cocción corta',P2:'verduras de cocción larga',P3:'pescado',P4:'arroz, cereales y legumbres',P5:'carne blanca'};
+// Idiomas. Los textos en español de los datos son la base; EN y DE los reemplazan.
+const TI={en:{salmon:['Salmon','Fillet, fully thawed'],blanco:['White fish','Fillet, fully thawed'],langos:['King prawns','Thawed and peeled'],gambas:['Shrimp','Thawed and peeled'],pechuga:['Chicken breast','Boneless, about 2.5 cm thick'],muslos:['Chicken thighs','Whole, fully thawed'],duros:['Hard-boiled eggs','Whole, in the shell'],blandos:['Soft-boiled eggs','Whole, in the shell'],brocoli:['Broccoli','In small florets'],zanahoria:['Carrots','In thin 3 mm slices'],zucchini:['Courgette','Sliced'],pimiento:['Peppers','Quartered'],champi:['Mushrooms','Sliced'],espinaca:['Fresh spinach','Washed'],espinacac:['Frozen spinach','Straight from the freezer'],berenjena:['Aubergine','In 1 cm slices'],chaucha:['Green beans','Ends trimmed'],chauchac:['Frozen green beans','Straight from the freezer'],coliflor:['Cauliflower','In small florets'],esparrago:['Asparagus','Woody ends removed'],puerro:['Leeks','Well washed, in pieces'],repollo:['Cabbage','Leaves separated'],endibia:['Endives','Cut in half'],papa:['Potatoes','In 0.5 to 1 cm slices'],arroz:['Rice','Rinsed, in the rice bowl with water'],semola:['Semolina','Medium semolina, in the rice bowl with water'],arveja:['Frozen peas','Straight from the freezer, in the rice bowl'],manzana:['Apples','Quartered'],banana:['Bananas','Whole'],trucha:["Trout", "Fillet, fully thawed"],mejillon:["Mussels", "Fresh and well scrubbed. Discard raw ones that stay open when tapped, and any that stay shut after cooking"],pavo:["Turkey breast", "Boneless, about 2.5 cm thick"],tofu:["Firm tofu", "In 2 cm cubes"],salchicha:["Vienna sausages", "Pre-cooked, whole and pricked"],hinojo:["Fennel", "In 1 cm slices"],bruselas:["Brussels sprouts", "Halved"],remolacha:["Beetroot", "Peeled, in 0.5 to 1 cm slices"],acelga:["Swiss chard", "Washed, stalks in small pieces"],pakchoi:["Pak choi", "Halved"],cebolla:["Onion", "In thin wedges"],batata:["Sweet potato", "In 1 cm slices"],calabaza:["Squash", "In 2 cm cubes"],choclo:["Corn on the cob", "Whole or cut in half"],quinoa:["Quinoa", "Rinsed, in the rice bowl with water"],dumpling:["Frozen dumplings", "Straight from the freezer, not touching. If the packet says longer, follow the packet"],pera:["Pears", "Quartered"],ciruela:["Plums", "Halved and stoned"]},
+de:{salmon:['Lachs','Als Filet, vollständig aufgetaut'],blanco:['Weisser Fisch','Als Filet, vollständig aufgetaut'],langos:['Riesencrevetten','Aufgetaut und geschält'],gambas:['Crevetten','Aufgetaut und geschält'],pechuga:['Pouletbrust','Ohne Knochen, etwa 2,5 cm dick'],muslos:['Pouletschenkel','Ganz, vollständig aufgetaut'],duros:['Harte Eier','Ganz, mit Schale'],blandos:['Weiche Eier','Ganz, mit Schale'],brocoli:['Brokkoli','In kleinen Röschen'],zanahoria:['Karotten','In dünnen Scheiben, 3 mm'],zucchini:['Zucchetti','In Scheiben'],pimiento:['Peperoni','Geviertelt'],champi:['Champignons','In Scheiben'],espinaca:['Frischer Spinat','Gewaschen'],espinacac:['Tiefkühlspinat','Direkt aus dem Tiefkühler'],berenjena:['Aubergine','In Scheiben von 1 cm'],chaucha:['Grüne Bohnen','Enden abgeschnitten'],chauchac:['Tiefkühlbohnen','Direkt aus dem Tiefkühler'],coliflor:['Blumenkohl','In kleinen Röschen'],esparrago:['Spargeln','Ohne holzige Enden'],puerro:['Lauch','Gut gewaschen, in Stücken'],repollo:['Kohl','Blätter abgelöst'],endibia:['Chicorée','Halbiert'],papa:['Kartoffeln','In Scheiben von 0,5 bis 1 cm'],arroz:['Reis','Gewaschen, mit Wasser in der Reisschale'],semola:['Griess','Mittlerer Griess, mit Wasser in der Reisschale'],arveja:['Tiefkühlerbsen','Direkt aus dem Tiefkühler, in der Reisschale'],manzana:['Äpfel','Geviertelt'],banana:['Bananen','Ganz'],trucha:["Forelle", "Als Filet, vollständig aufgetaut"],mejillon:["Miesmuscheln", "Frisch und gut gewaschen. Rohe, die sich beim Antippen nicht schliessen, und gegarte, die zu bleiben, wegwerfen"],pavo:["Trutenbrust", "Ohne Knochen, etwa 2,5 cm dick"],tofu:["Fester Tofu", "In Würfeln von 2 cm"],salchicha:["Wienerli", "Vorgekocht, ganz und eingestochen"],hinojo:["Fenchel", "In Scheiben von 1 cm"],bruselas:["Rosenkohl", "Halbiert"],remolacha:["Randen", "Geschält, in Scheiben von 0,5 bis 1 cm"],acelga:["Mangold", "Gewaschen, Stiele in kleinen Stücken"],pakchoi:["Pak Choi", "Halbiert"],cebolla:["Zwiebeln", "In dünnen Spalten"],batata:["Süsskartoffeln", "In Scheiben von 1 cm"],calabaza:["Kürbis", "In Würfeln von 2 cm"],choclo:["Maiskolben", "Ganz oder halbiert"],quinoa:["Quinoa", "Gewaschen, mit Wasser in der Reisschale"],dumpling:["Tiefkühl-Dumplings", "Direkt aus dem Tiefkühler, mit Abstand. Wenn die Packung mehr Zeit angibt, gilt die Packung"],pera:["Birnen", "Geviertelt"],ciruela:["Zwetschgen", "Halbiert und entsteint"]}};
+const TS={en:{limon:['Lemon and olive oil','1 tbsp olive oil, juice of half a lemon, salt, pepper and dill or parsley. Mix and pour over when serving.'],yogur:['Yoghurt and garlic','4 tbsp plain yoghurt, half a grated garlic clove, juice of half a lemon, 1 tsp olive oil and salt.'],curry:['Curry','4 tbsp plain yoghurt, 1 tsp curry powder, 1 tsp olive oil, a few drops of lemon and salt.'],chimi:['Chimichurri','2 tbsp chopped parsley, 1 garlic clove, 1 tsp oregano, chilli flakes, 2 tbsp olive oil, 1 tbsp vinegar and salt.'],soja:['Soy and ginger','1 tbsp soy sauce, 1 tsp sesame oil, grated ginger and juice of half a lime.'],tahini:['Tahini','2 tbsp tahini, juice of half a lemon, 2 to 3 tbsp warm water and a pinch of salt.']},
+de:{limon:['Zitrone und Olivenöl','1 EL Olivenöl, Saft einer halben Zitrone, Salz, Pfeffer und Dill oder Petersilie. Mischen und beim Servieren darübergeben.'],yogur:['Joghurt und Knoblauch','4 EL Naturjoghurt, eine halbe Knoblauchzehe, gerieben, Saft einer halben Zitrone, 1 TL Olivenöl und Salz.'],curry:['Curry','4 EL Naturjoghurt, 1 TL Currypulver, 1 TL Olivenöl, ein paar Tropfen Zitrone und Salz.'],chimi:['Chimichurri','2 EL gehackte Petersilie, 1 Knoblauchzehe, 1 TL Oregano, Chiliflocken, 2 EL Olivenöl, 1 EL Essig und Salz.'],soja:['Soja und Ingwer','1 EL Sojasauce, 1 TL Sesamöl, geriebener Ingwer und Saft einer halben Limette.'],tahini:['Tahini','2 EL Tahini, Saft einer halben Zitrone, 2 bis 3 EL lauwarmes Wasser und eine Prise Salz.']}};
+const TX={en:{garbanzo:['Tinned chickpeas','150 g, drained and rinsed'],atun:['Tinned tuna','1 tin, drained'],palta:['Avocado','half, sliced'],tomate:['Tomato','1, diced'],verde:['Salad leaves','a handful'],aceituna:['Olives','8 to 10'],nuez:['Walnuts','a small handful'],feta:['Feta','40 g, crumbled'],lenteja:['Tinned lentils','150 g, drained and rinsed'],pan:['Bread','1 slice, about 50 g']},
+de:{garbanzo:['Kichererbsen aus der Dose','150 g, abgetropft und abgespült'],atun:['Thunfisch aus der Dose','1 Dose, abgetropft'],palta:['Avocado','eine halbe, in Scheiben'],tomate:['Tomate','1, gewürfelt'],verde:['Blattsalat','eine Handvoll'],aceituna:['Oliven','8 bis 10'],nuez:['Baumnüsse','eine kleine Handvoll'],feta:['Feta','40 g, zerbröckelt'],lenteja:['Linsen aus der Dose','150 g, abgetropft und abgespült'],pan:['Brot','1 Scheibe, etwa 50 g']}};
+const TR={en:['Salmon, potatoes and broccoli','Chicken, rice and carrots','Fish, spinach and mushrooms','Shrimp, vegetables and semolina','Warm niçoise','Chicken breast, peppers and aubergine','Cauliflower, peas and curry','Tofu, pak choi and quinoa','Trout, fennel and sweet potato'],de:['Lachs, Kartoffeln und Brokkoli','Poulet, Reis und Karotten','Fisch, Spinat und Champignons','Crevetten, Gemüse und Griess','Lauwarmer Nizzasalat','Pouletbrust, Peperoni und Aubergine','Blumenkohl, Erbsen und Curry','Tofu, Pak Choi und Quinoa','Forelle, Fenchel und Süsskartoffeln']};
+const T={
+es:{apx:'~ tiempo aproximado, no está en tu manual. Las kcal son por la porción sugerida.',kt:'Calorías del plato',about:'Unas',kn:'Estimación con valores medios, en crudo e incluida la salsa. Puede variar bastante según la marca y el corte.',C:{p:'Proteína',v:'Verduras',e:'Base',f:'Postre'},PN,y:' y ',con:' con ',loc:'es',
+ h1:'¿Qué cocinás hoy al vapor?',clear:'Vaciar',undo:'Deshacer',ing:'Ingredientes',save:'Guardar receta',copy:'Copiar con lista de compras',when:'Cuándo entra cada cosa',step:'Cocción paso a paso',before:'Antes de empezar',sauce:'Salsa',extra:'Para sumar en el plato, sin vapor',mine:'Tus recetas guardadas',src:'De dónde salen los tiempos',
+ srcp:'Tiempos, modos y cortes vienen de la tabla de tu manual Convenient Series Deluxe. Para carnes y pescados uso siempre el tiempo más largo del rango. Para el resto, uso el más corto si cocinás poca cantidad. El manual no dice qué programa elegir al mezclar: tomo el del alimento que más tarda y vos ajustás los minutos con + y -. Los ingredientes con ~ no están en el manual y sus tiempos son estimaciones mías. Los otros programas no entran en las recetas: P6 descongela, P7 recalienta y P8 mantiene caliente. Las porciones, las salsas y las combinaciones son sugerencias mías.',
+ hint:'Tocá un alimento de la bandeja para cambiarlo, moverlo o ajustar la cantidad.',units:n=>n+(n>1?' unidades':' unidad'),water:n=>` + ${n} ml de agua`,
+ fill:(p,n,m)=>`Llená el agua y poné ${p?`el programa ${p} (${n})`:'el tiempo a mano'}. Con + y - dejalo en ${m} min.`,tray0:(t,f)=>`Bandeja ${t}: ${f}.`,open:(t,f)=>`Abrí la bandeja ${t} y agregá ${f}.`,lift:(u,t,f)=>`Levantá con guantes la bandeja ${u} y encajá debajo la ${t} con ${f}.`,top:(t,f)=>`Sumá arriba la bandeja ${t} con ${f}.`,glove:'Usá guantes y volvé a tapar.',
+ off:'Apagá y abrí la tapa lejos de la cara, con guantes.',chick:' Cortá el ave por la parte más gruesa: sin rosado, o 74 °C en el centro. Si le falta, dale 5 min más.',fish:' El pescado o marisco tiene que estar opaco hasta el centro.',serve:x=>` Serví con la salsa${x?' y sumá '+x:''}.`,
+ choose:'Elegí tus ingredientes',lock:'Estás cocinando. Tocá Terminar para cambiar la receta.',max:'Seis ingredientes es el máximo para tres bandejas. Quitá uno primero.',rem:f=>`Quité ${f}.`,add:f=>`Agregué ${f}.`,bowl1:(a,b)=>`Hay un solo bol de arroz: cambié ${a} por ${b}.`,
+ rnd:'Sorprendeme',tray:'Bandeja',pos:{1:', abajo',2:'',3:', arriba'},at:m=>'entra al min '+m,start:'desde el inicio',inb:'en el bol',empty:'Vacía, no hace falta ponerla',
+ mp:'una proteína (o garbanzos o atún)',mv:'alguna verdura',me:'una base como papa, arroz o sémola',miss:x=>`Para un plato completo sumá ${x}.`,full:'Plato completo: tiene proteína, verdura y base.',
+ w1:n=>`${n}: es más de lo que prevé la tabla del manual. Calculá más tiempo y revisá el punto.`,w2:n=>`${n}: puede gotear sobre lo de abajo. Mejor usá una bandeja más baja.`,w3:(t,n)=>`En la bandeja ${t} se agrega comida junto a ${n} a medio cocer. Mejor separalos.`,
+ none:'Todavía no hay ingredientes.',del:'Borrar',nosave:'Todavía no guardaste ninguna. Armá un plato y tocá Guardar receta. Quedan en este dispositivo.',less:'Menos',more:'Más',out:'Quitar',auto:'Automática',swap:'Cambiar por:',
+ ready:'Listo, a comer',allin:h=>`Todo adentro. Listo a las ${h}`,next:m=>`Próxima bandeja en ${m} min`,noing:'Sin ingredientes',noprog:'Sin programa, tiempo a mano',stop:'Terminar',go:'Empezar a cocinar',
+ now:t=>`Agregá en la bandeja ${t}`,done:'Ya lo agregué',latenow:n=>`Lo agrego recién ahora (+${n} min)`,ontime:'Ya lo había agregado a tiempo',added:n=>`Sumé ${n} min al plan. Sumalos también en la vaporera con +.`,rmsg:'Combinación al azar. Tocá de nuevo para otra.',lmsg:'Receta cargada. Cambiá lo que quieras.',undone:'Deshecho.',cleared:'Vaporera vacía. Elegí ingredientes.',ended:'Cocción terminada.',began:'Dejá esta pantalla abierta para oír los avisos. Programá también el timer de la vaporera.',saved:'Guardada',nos:'No se pudo guardar',copied:'Copiada',noc:'No se pudo copiar',shop:'Compras',prep:'Preparación',cook:'Cocción',prog:'programa'},
+en:{apx:'~ approximate time, not in your manual. The kcal are for the suggested portion.',kt:'Calories in this meal',about:'About',kn:'Estimate using average raw values, sauce included. It can vary quite a bit by brand and cut.',C:{p:'Protein',v:'Vegetables',e:'Base',f:'Dessert'},PN:{P1:'quick-cooking vegetables',P2:'slow-cooking vegetables',P3:'fish',P4:'rice, grains and pulses',P5:'white meat'},y:' and ',con:' with ',loc:'en-GB',
+ h1:'What are you steaming today?',clear:'Clear',undo:'Undo',ing:'Ingredients',save:'Save recipe',copy:'Copy with shopping list',when:'When each thing goes in',step:'Cooking step by step',before:'Before you start',sauce:'Sauce',extra:'Add on the plate, no steaming',mine:'Your saved recipes',src:'Where the times come from',
+ srcp:'Times, programs and cuts come from the table in your Convenient Series Deluxe manual. For meat and fish I always use the longest time in the range. For everything else I use the shortest if you cook a small amount. The manual does not say which program to pick for a mix: I take the one for the food that needs longest, and you adjust the minutes with + and -. Ingredients marked ~ are not in the manual, and their times are my estimates. The other programs are not used in recipes: P6 defrosts, P7 reheats and P8 keeps warm. Portions, sauces and combinations are my suggestions.',
+ hint:'Tap a food in a tray to swap it, move it or change the amount.',units:n=>n+(n>1?' pieces':' piece'),water:n=>` + ${n} ml water`,
+ fill:(p,n,m)=>`Fill the water and ${p?`select program ${p} (${n})`:'set the time manually'}. Use + and - to set ${m} min.`,tray0:(t,f)=>`Tray ${t}: ${f}.`,open:(t,f)=>`Open tray ${t} and add ${f}.`,lift:(u,t,f)=>`Wearing gloves, lift tray ${u} and fit tray ${t} underneath with ${f}.`,top:(t,f)=>`Add tray ${t} on top with ${f}.`,glove:'Wear gloves and put the lid back on.',
+ off:'Switch off and open the lid away from your face, wearing gloves.',chick:' Cut the poultry at its thickest part: no pink, or 74 °C in the centre. If it is not done, give it 5 more min.',fish:' Fish and seafood must be opaque right through.',serve:x=>` Serve with the sauce${x?' and add '+x:''}.`,
+ choose:'Choose your ingredients',lock:'You are cooking. Tap Finish to change the recipe.',max:'Six ingredients is the maximum for three trays. Remove one first.',rem:f=>`Removed ${f}.`,add:f=>`Added ${f}.`,bowl1:(a,b)=>`There is only one rice bowl: replaced ${a} with ${b}.`,
+ rnd:'Surprise me',tray:'Tray',pos:{1:', bottom',2:'',3:', top'},at:m=>'goes in at min '+m,start:'from the start',inb:'in the bowl',empty:'Empty, leave it out',
+ mp:'a protein (or chickpeas or tuna)',mv:'a vegetable',me:'a base such as potatoes, rice or semolina',miss:x=>`For a complete meal, add ${x}.`,full:'Complete meal: it has protein, vegetables and a base.',
+ w1:n=>`${n}: this is more than the manual's table covers. Allow extra time and check that it is done.`,w2:n=>`${n}: may drip onto the food below. Better use a lower tray.`,w3:(t,n)=>`In tray ${t}, food is added next to half-cooked ${n}. Better keep them apart.`,
+ none:'No ingredients yet.',del:'Delete',nosave:'Nothing saved yet. Build a meal and tap Save recipe. Recipes stay on this device.',less:'Less',more:'More',out:'Remove',auto:'Automatic',swap:'Swap for:',
+ ready:'Ready, enjoy',allin:h=>`Everything is in. Ready at ${h}`,next:m=>`Next tray in ${m} min`,noing:'No ingredients',noprog:'No program, set time manually',stop:'Finish',go:'Start cooking',
+ now:t=>`Add to tray ${t}`,done:'Added',latenow:n=>`Adding it now (+${n} min)`,ontime:'I already added it on time',added:n=>`Added ${n} min to the plan. Add them on the steamer too with +.`,rmsg:'Random combination. Tap again for another.',lmsg:'Recipe loaded. Change anything you like.',undone:'Undone.',cleared:'Steamer empty. Choose ingredients.',ended:'Cooking finished.',began:'Keep this screen open to hear the alerts. Set the steamer timer too.',saved:'Saved',nos:'Could not save',copied:'Copied',noc:'Could not copy',shop:'Shopping',prep:'Preparation',cook:'Cooking',prog:'program'},
+de:{apx:'~ ungefähre Zeit, steht nicht in deiner Anleitung. Die kcal gelten für die vorgeschlagene Portion.',kt:'Kalorien des Gerichts',about:'Etwa',kn:'Schätzung mit Durchschnittswerten für rohe Zutaten, inklusive Sauce. Je nach Marke und Stück kann es deutlich abweichen.',C:{p:'Protein',v:'Gemüse',e:'Beilage',f:'Dessert'},PN:{P1:'Gemüse mit kurzer Garzeit',P2:'Gemüse mit langer Garzeit',P3:'Fisch',P4:'Reis, Getreide, Hülsenfrüchte',P5:'weisses Fleisch'},y:' und ',con:', ',loc:'de-CH',
+ h1:'Was dämpfst du heute?',clear:'Leeren',undo:'Rückgängig',ing:'Zutaten',save:'Rezept speichern',copy:'Mit Einkaufsliste kopieren',when:'Wann was hineinkommt',step:'Garen Schritt für Schritt',before:'Bevor du anfängst',sauce:'Sauce',extra:'Auf dem Teller dazugeben, ohne Dampf',mine:'Deine gespeicherten Rezepte',src:'Woher die Zeiten stammen',
+ srcp:'Zeiten, Programme und Schnittarten stammen aus der Tabelle in deiner Anleitung der Convenient Series Deluxe. Für Fleisch und Fisch nehme ich immer die längste Zeit. Für alles andere nehme ich die kürzeste, wenn du wenig kochst. Die Anleitung sagt nicht, welches Programm für Mischungen gilt: Ich nehme das der Zutat mit der längsten Garzeit, und du stellst die Minuten mit + und - ein. Zutaten mit ~ stehen nicht in der Anleitung, ihre Zeiten sind Schätzungen von mir. Die übrigen Programme kommen in den Rezepten nicht vor: P6 taut auf, P7 wärmt auf und P8 hält warm. Portionen, Saucen und Kombinationen sind meine Vorschläge.',
+ hint:'Tippe auf eine Zutat im Korb, um sie zu tauschen, zu verschieben oder die Menge zu ändern.',units:n=>n+' Stück',water:n=>` + ${n} ml Wasser`,
+ fill:(p,n,m)=>`Wasser einfüllen und ${p?`Programm ${p} (${n}) wählen`:'die Zeit von Hand einstellen'}. Mit + und - auf ${m} Min. stellen.`,tray0:(t,f)=>`Korb ${t}: ${f}.`,open:(t,f)=>`Korb ${t} öffnen und dazugeben: ${f}.`,lift:(u,t,f)=>`Korb ${u} mit Handschuhen anheben und Korb ${t} darunter einsetzen: ${f}.`,top:(t,f)=>`Korb ${t} oben aufsetzen: ${f}.`,glove:'Handschuhe tragen und den Deckel wieder aufsetzen.',
+ off:'Ausschalten und den Deckel mit Handschuhen vom Gesicht weg öffnen.',chick:' Das Geflügel an der dicksten Stelle anschneiden: nichts Rosafarbenes, oder 74 °C in der Mitte. Falls es noch nicht gar ist, 5 Min. länger garen.',fish:' Fisch und Meeresfrüchte müssen bis in die Mitte undurchsichtig sein.',serve:x=>` Mit der Sauce servieren${x?'. Dazugeben: '+x:''}.`,
+ choose:'Wähle deine Zutaten',lock:'Du kochst gerade. Tippe auf Beenden, um das Rezept zu ändern.',max:'Sechs Zutaten sind das Maximum für drei Körbe. Entferne zuerst eine.',rem:f=>`Entfernt: ${f}.`,add:f=>`Hinzugefügt: ${f}.`,bowl1:(a,b)=>`Es gibt nur eine Reisschale. Ersetzt: ${a} durch ${b}.`,
+ rnd:'Überrasch mich',tray:'Korb',pos:{1:', unten',2:'',3:', oben'},at:m=>'ab Min. '+m,start:'von Anfang an',inb:'in der Schale',empty:'Leer, nicht nötig',
+ mp:'ein Protein (oder Kichererbsen oder Thunfisch)',mv:'ein Gemüse',me:'eine Beilage wie Kartoffeln, Reis oder Griess',miss:x=>`Für eine vollständige Mahlzeit fehlt noch: ${x}.`,full:'Vollständige Mahlzeit: mit Protein, Gemüse und Beilage.',
+ w1:n=>`${n}: Das ist mehr, als die Tabelle der Anleitung vorsieht. Plane mehr Zeit ein und prüfe, ob alles gar ist.`,w2:n=>`${n}: Kann auf das Essen darunter tropfen. Nimm besser einen tieferen Korb.`,w3:(t,n)=>`In Korb ${t} kommt Essen neben halb Gegartes (${n}). Besser trennen.`,
+ none:'Noch keine Zutaten.',del:'Löschen',nosave:'Noch nichts gespeichert. Stelle ein Gericht zusammen und tippe auf Rezept speichern. Die Rezepte bleiben auf diesem Gerät.',less:'Weniger',more:'Mehr',out:'Entfernen',auto:'Automatisch',swap:'Tauschen gegen:',
+ ready:'Fertig, guten Appetit',allin:h=>`Alles drin. Fertig um ${h}`,next:m=>`Nächster Korb in ${m} Min.`,noing:'Keine Zutaten',noprog:'Kein Programm, Zeit von Hand',stop:'Beenden',go:'Kochen starten',
+ now:t=>`In Korb ${t} geben`,done:'Ist drin',latenow:n=>`Kommt erst jetzt hinein (+${n} Min.)`,ontime:'War schon rechtzeitig drin',added:n=>`${n} Min. zum Plan hinzugefügt. Stelle sie auch am Dampfgarer mit + ein.`,rmsg:'Zufällige Kombination. Für eine andere nochmals tippen.',lmsg:'Rezept geladen. Ändere, was du willst.',undone:'Rückgängig gemacht.',cleared:'Dampfgarer leer. Wähle Zutaten.',ended:'Kochen beendet.',began:'Lass diesen Bildschirm offen, damit du die Signale hörst. Stelle auch den Timer am Dampfgarer.',saved:'Gespeichert',nos:'Speichern nicht möglich',copied:'Kopiert',noc:'Kopieren nicht möglich',shop:'Einkauf',prep:'Vorbereitung',cook:'Garen',prog:'Programm'}};
+TI.es=Object.fromEntries(Object.keys(I).map(k=>[k,[I[k][0],I[k][8]]]));TS.es=Object.fromEntries(Object.keys(S).map(k=>[k,[...S[k]]]));TX.es=Object.fromEntries(Object.keys(X).map(k=>[k,X[k].slice(0,2)]));TR.es=R.map(r=>r[0]);
+let lang='de',t$=T.de;
+function setLang(l){
+  lang=T[l]?l:'de';t$=T[lang];document.documentElement.lang=lang;
+  for(const k in I)[I[k][0],I[k][8]]=TI[lang][k];
+  for(const k in S)S[k]=TS[lang][k];
+  for(const k in X)[X[k][0],X[k][1]]=TX[lang][k];
+  R.forEach((r,i)=>r[0]=TR[lang][i]);
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t$[e.dataset.t]);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang==lang));
+}
+let st,hist=[],tab='p',sel=null,saved=[],run=0,plan,ack=1,ac,ring=0,rung=0;
+const mk=(a,s,x)=>({items:a.split(' ').filter(Boolean).map(id=>({id,q:I[id][2],pin:0})),s,x:x.split(' ').filter(Boolean)});
+const okS=s=>s&&Array.isArray(s.items)&&s.items.every(i=>I[i.id]&&i.q>0)&&S[s.s]&&Array.isArray(s.x);
+st=mk(R[0][1],R[0][2],R[0][3]);
+try{const d=JSON.parse(localStorage.getItem(K)||'{}');if(okS(d.st))st=d.st;if(T[d.lang])lang=d.lang;if(Array.isArray(d.saved))saved=d.saved.filter(okS);if(d.run&&Date.now()-d.run<72e5){run=d.run;ack=d.ack||1}}catch(e){}
+const keep=()=>{try{localStorage.setItem(K,JSON.stringify({st,saved,run,ack,lang}));return true}catch(e){return false}};
+const has=(id,f)=>I[id][9].includes(f),raw=id=>has(id,'c'),bowl=id=>has(id,'b');
+const WA={arroz:1.6,semola:1.6,quinoa:2};
+const time=i=>{const d=I[i.id];return raw(i.id)||has(i.id,'m')||i.q>d[4]*.6?d[6]:d[5]};
+const amt=i=>{const d=I[i.id];return d[3]=='u'?t$.units(i.q):i.q+' g'+(WA[i.id]?t$.water(Math.round(i.q*WA[i.id]/10)*10):'')};
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+t$.y+a.at(-1);
+const low=s=>lang=='de'?s:s[0].toLowerCase()+s.slice(1);
+
+function solve(items){
+  const n=items.length,T=items.map(time),tot=Math.max(0,...T);let best=null;
+  for(let c=0;c<3**n;c++){
+    const a=[];let k=c,bad=false;
+    for(let i=0;i<n;i++){a[i]=k%3+1;k=(k-a[i]+1)/3;if(items[i].pin&&items[i].pin!=a[i]){bad=true;break}}
+    if(bad)continue;
+    const M=[0,0,0,0],N=[0,0,0,0];a.forEach((t,i)=>{M[t]=Math.max(M[t],T[i]);N[t]++});
+    let cost=0;
+    for(let t=1;t<4;t++){if(N[t])cost+=1;if(N[t]>2)cost+=6*(N[t]-2);if(t>1&&N[t]&&!N[t-1])cost+=30;for(let u=1;u<t;u++)if(N[t]&&N[u]&&M[u]<M[t])cost+=4}
+    for(let i=0;i<n;i++){const d=M[a[i]]-T[i];cost+=d>5?8:d*.6;
+      for(let j=0;j<n;j++){if(i==j)continue;const x=items[i].id,y=items[j].id;
+        if(a[i]==a[j]){if(bowl(x))cost+=40;if(raw(x)&&!raw(y))cost+=9;if(I[x][1]=='f'&&I[y][1]!='f')cost+=9}
+        if(raw(x)&&a[i]>a[j]){cost+=1;if(T[j]<T[i])cost+=20;if(bowl(y)||I[y][1]=='f')cost+=20}}}
+    if(!best||cost<best.cost)best={cost,a,M};
+  }
+  const L=items.map((it,i)=>{const t=best.a[i],late=best.M[t]-T[i]>5;return{...it,i,tray:t,cook:late?T[i]:best.M[t],at:tot-(late?T[i]:best.M[t])}});
+  // evita levantar una bandeja por 5 min o menos de diferencia
+  for(const i of L)if(i.at&&i.at<=5&&L.some(j=>j.tray>i.tray&&j.at<i.at)){i.at=0;i.cook=tot}
+  return{tot,L};
+}
+function build(){
+  plan=solve(st.items);const{L,tot}=plan;
+  const lead=[...L].sort((a,b)=>time(b)-time(a)||raw(b.id)-raw(a.id)).find(i=>I[i.id][7]);
+  plan.prog=lead?'P'+I[lead.id][7]:'';
+  const ev={};for(const i of L)(ev[i.at]??=[]).push(i);
+  const on=new Set;plan.steps=[];
+  for(const m of Object.keys(ev).map(Number).sort((a,b)=>a-b)){
+    const by={};for(const i of ev[m])(by[i.tray]??=[]).push(low(I[i.id][0]));
+    const out=[];if(m==0)out.push(t$.fill(plan.prog,t$.PN[plan.prog],tot));
+    const was=new Set(on);
+    for(const t of Object.keys(by).map(Number)){
+      const f=list(by[t]);
+      if(m==0)out.push(t$.tray0(t,f));
+      else if(was.has(t))out.push(t$.open(t,f));
+      else{const up=[...was].filter(u=>u>t);out.push(up.length?t$.lift(up.sort().join(t$.y),t,f):t$.top(t,f))}
+      on.add(t)}
+    if(m)out.push(t$.glove);
+    plan.steps.push([m,out.join(' ')]);
+  }
+  if(L.length){
+    let e=t$.off;
+    if(L.some(i=>I[i.id][7]==5))e+=t$.chick;
+    if(L.some(i=>raw(i.id)&&I[i.id][7]==3))e+=t$.fish;
+    const x=st.x.map(k=>low(X[k][0]));e+=t$.serve(list(x));plan.steps.push([tot,e]);
+  }
+  const m=[...L].sort((a,b)=>'pevf'.indexOf(I[a.id][1])-'pevf'.indexOf(I[b.id][1])).map(i=>I[i.id][0]);
+  plan.name=m.length?m[0]+(m.length>1?(lang=='de'&&m.length==2?t$.y:t$.con)+list(m.slice(1).map(low)):''):t$.choose;
+}
+const lock=()=>{if(run)say(t$.lock);return !!run};
+const say=t=>$('msg').textContent=t;
+function edit(f){if(lock())return;hist.push(JSON.stringify(st));if(hist.length>40)hist.shift();f();draw()}
+function add(id){
+  const at=st.items.findIndex(i=>i.id==id);
+  if(at<0&&st.items.length>5)return say(t$.max);
+  edit(()=>{sel=null;
+    if(at>=0){st.items.splice(at,1);say(t$.rem(low(I[id][0])));return}
+    if(bowl(id)){const b=st.items.findIndex(i=>bowl(i.id));if(b>=0){say(t$.bowl1(low(I[st.items[b].id][0]),low(I[id][0])));st.items.splice(b,1)}else say(t$.add(low(I[id][0])))}
+    else say(t$.add(low(I[id][0])));
+    st.items.push({id,q:I[id][2],pin:0})});
+}
+const isR=r=>st.items.map(i=>i.id).sort().join(' ')==r[1].split(' ').sort().join(' ');
+function draw(){
+  build();const{L,tot,prog}=plan;
+  $('pres').innerHTML=R.map((r,i)=>`<button data-r="${i}" aria-pressed="${isR(r)}">${r[0]}</button>`).join('')+`<button data-r="x">${t$.rnd}</button>`;
+  $('trays').innerHTML=[3,2,1].map(t=>{const f=L.filter(i=>i.tray==t),s=f.length?Math.min(...f.map(i=>i.at)):0;
+    return `<div class="tray" data-at="${f.length?s:''}"><div class="thead"><b>${t$.tray} ${t}${t$.pos[t]}</b>${f.length?`<span class="${s?'late':''}">${s?t$.at(s):t$.start}</span>`:''}</div><div class="foods">${f.map(i=>`<button class="food" data-f="${i.i}" aria-pressed="${sel==i.i}">${svg(i.id)}<span>${I[i.id][3]=='u'?`<b class="n">${i.q} ×</b> ${I[i.id][0]}`:`${I[i.id][0]}<br><small>${amt(i)}</small>`}${i.at>s?`<br>min ${i.at}`:''}${bowl(i.id)?'<br>'+t$.inb:''}</span></button>`).join('')||`<span class="void">${t$.empty}</span>`}</div></div>`}).join('');
+  $('tabs').innerHTML=Object.keys(t$.C).map(c=>`<button data-c="${c}" aria-pressed="${c==tab}">${t$.C[c]}</button>`).join('');
+  $('grid').innerHTML=Object.keys(I).filter(k=>I[k][1]==tab).map(k=>`<button class="ing" data-i="${k}" aria-pressed="${st.items.some(i=>i.id==k)}">${svg(k)}${I[k][0]}<small>${has(k,'a')?'~':''}${I[k][5]==I[k][6]?I[k][5]:I[k][5]+'-'+I[k][6]} min</small><small>${kc(k,I[k][2])} kcal</small></button>`).join('');
+  const hc=c=>st.items.some(i=>I[i.id][1]==c),pr=hc('p')||st.x.some(k=>X[k][2]);
+  const miss=[!pr&&t$.mp,!hc('v')&&t$.mv,!hc('e')&&!st.x.includes('garbanzo')&&t$.me].filter(Boolean);
+  $('bal').textContent=miss.length?t$.miss(list(miss)):t$.full;
+  const w=[];for(const i of L){if(i.q>I[i.id][4])w.push(t$.w1(I[i.id][0]));
+    if(raw(i.id)&&L.some(j=>j.tray<i.tray&&(time(j)<time(i)||bowl(j.id)||I[j.id][1]=='f')))w.push(t$.w2(I[i.id][0]));
+    if(raw(i.id)&&L.some(j=>j.tray==i.tray&&!raw(j.id)&&j.at>i.at))w.push(t$.w3(i.tray,low(I[i.id][0])))}
+  $('warns').innerHTML=[...new Set(w)].map(t=>`<p class="warn">${t}</p>`).join('');
+  $('name').textContent=plan.name;
+  $('bars').innerHTML=[...L].sort((a,b)=>a.at-b.at||a.tray-b.tray).map(i=>`<div class="bar"><span>${I[i.id][0]}</span><div class="track"><i class="${{p:'r',v:'v'}[I[i.id][1]]||''}" style="width:${i.cook/tot*100}%">${i.cook} min</i></div></div>`).join('');
+  const kl=[...L.map(i=>[I[i.id][0],kc(i.id,i.q),I[i.id][1]]),...(L.length?[[t$.sauce+', '+low(S[st.s][0]),KS[st.s],'']]:[]),...st.x.map(k=>[X[k][0],KX[k],''])].sort((a,b)=>b[1]-a[1]),kt=kl.reduce((a,b)=>a+b[1],0),km=Math.max(1,...kl.map(k=>k[1]));
+  $('ktot').textContent=t$.about+' '+Math.round(kt/10)*10+' kcal';
+  $('kbars').innerHTML=kl.map(k=>`<div class="bar k"><span>${k[0]}</span><div class="track"><i class="${{p:'r',v:'v'}[k[2]]||''}" style="width:${k[1]/km*100}%"></i></div><b>${k[1]}</b></div>`).join('');
+  $('steps').innerHTML=plan.steps.map(s=>`<li data-m="${s[0]}"><b>Min ${s[0]}</b><span>${s[1]}</span></li>`).join('');
+  $('prep').innerHTML=L.map(i=>`<li><b>${I[i.id][0]}, ${amt(i)}.</b> ${I[i.id][8]}.</li>`).concat(st.x.map(k=>`<li><b>${X[k][0]}:</b> ${X[k][1]}.</li>`)).join('')||`<li>${t$.none}</li>`;
+  $('sauces').innerHTML=Object.keys(S).map(k=>`<button data-s="${k}" aria-pressed="${k==st.s}">${S[k][0]}</button>`).join('');
+  $('sauce').textContent=S[st.s][1];
+  $('extras').innerHTML=Object.keys(X).map(k=>`<button data-x="${k}" aria-pressed="${st.x.includes(k)}">${X[k][0]}</button>`).join('');
+  $('saved').innerHTML=saved.map((s,i)=>`<span class="row" style="gap:4px"><button data-l="${i}">${solveName(s)}</button><button data-d="${i}" aria-label="${t$.del} ${solveName(s)}">${t$.del}</button></span>`).join('')||`<p>${t$.nosave}</p>`;
+  $('undo').disabled=!hist.length;$('clear').disabled=!st.items.length;$('go').disabled=!L.length;
+  editor();tick();keep();
+}
+const solveName=s=>list(s.items.map((i,n)=>n?low(I[i.id][0]):I[i.id][0]));
+function editor(){
+  const i=st.items[sel];$('edit').hidden=!i;if(!i)return;
+  const d=I[i.id],alt=Object.keys(I).filter(k=>I[k][1]==d[1]&&!st.items.some(z=>z.id==k)&&!(bowl(k)&&!bowl(i.id)&&st.items.some(z=>bowl(z.id))));
+  $('edit').innerHTML=`<h3>${d[0]}</h3><div class="row"><button data-q="-1" >${t$.less}</button><b>${amt(i)}, ${kc(i.id,i.q)} kcal</b><button data-q="1" >${t$.more}</button><button data-del="1">${t$.out}</button></div>
+  <div class="row"><span>${t$.tray}</span>${[0,1,2,3].map(t=>`<button data-p="${t}" aria-pressed="${i.pin==t}">${t||t$.auto}</button>`).join('')}</div>
+  <p>${t$.swap}</p><div class="scroll">${alt.map(k=>`<button data-sw="${k}">${I[k][0]}</button>`).join('')}</div>`;
+}
+function tick(){
+  const{tot,prog,steps}=plan;let el=-1;$('pg').hidden=!prog;$('pn').textContent=prog;
+  if(run){el=(Date.now()-run)/6e4;const left=Math.max(0,Math.ceil(tot*60-el*60));
+    $('clock').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+    const nx=steps.find(s=>s[0]>el);
+    $('scr').textContent=!nx?t$.ready:nx[0]==tot?t$.allin(new Date(run+tot*6e4).toLocaleTimeString(t$.loc,{hour:'2-digit',minute:'2-digit'})):t$.next(Math.max(1,Math.ceil(nx[0]-el)));
+    const done=steps.filter(s=>s[0]<=el).length;
+    if(done>ack)popup();
+  }else{$('clock').textContent=tot?tot+' min':'0 min';$('scr').textContent=!tot?t$.noing:prog?'':t$.noprog}
+  $('go').textContent=run?t$.stop:t$.go;
+  document.querySelectorAll('.tray').forEach(t=>t.classList.toggle('wait',t.dataset.at===''||(run>0&&+t.dataset.at>el)));
+  const li=[...$('steps').children],cur=li.filter(l=>+l.dataset.m<=el).length-1;
+  li.forEach((l,n)=>{l.className=run?n==cur?'now':n<cur?'done':'':''});
+}
+function sound(){try{ac??=new AudioContext;if(navigator.audioSession)navigator.audioSession.type='playback';ac.resume()}catch(e){}}
+function beep(n=4){
+  try{if(ac.state!='running')ac.resume();for(let k=0;k<n;k++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.22;o.type='square';o.frequency.value=k%2?1175:880;g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.19);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)}}catch(e){}
+  try{navigator.vibrate?.(n>1?[350,150,350,150,350]:80)}catch(e){}
+}
+const quiet=()=>{clearInterval(ring);ring=0;try{navigator.vibrate?.(0)}catch(e){}};
+// aviso de cada paso: suena y vibra cada 3 s hasta que lo confirmás (3 min como máximo)
+function popup(){
+  const p=plan.steps[ack];if(!p)return;const end=ack==plan.steps.length-1,late=end?0:Math.floor((Date.now()-run)/6e4-p[0]),key=ack+lang+late;
+  if($('pop').open&&$('pop').dataset.k==key)return;$('pop').dataset.k=key;
+  const it=end?plan.L:plan.L.filter(i=>i.at==p[0]),tr=[...new Set(it.map(i=>i.tray))].sort();
+  $('pt').textContent=end?t$.ready:t$.now(tr.join(t$.y));
+  $('pmini').hidden=end;$('pmini').innerHTML=[3,2,1].map(t=>`<i class="${tr.includes(t)?'on':''}">${t}</i>`).join('');
+  $('pfood').innerHTML=it.map(i=>`<div>${svg(i.id)}<span>${I[i.id][0]}<small>${amt(i)}</small></span></div>`).join('');
+  $('ptx').textContent=p[1];
+  $('pbtn').innerHTML=end?`<button class="main" data-ok="end">${t$.stop}</button>`:late?`<button class="main" data-ok="late">${t$.latenow(late)}</button><button data-ok="1">${t$.ontime}</button>`:`<button class="main" data-ok="1">${t$.done}</button>`;
+  if(!$('pop').open)$('pop').showModal();
+  if(!ring){rung=0;beep();ring=setInterval(()=>++rung>60?quiet():beep(),3000);if(!ring)ring=1}
+}
+function confirmStep(how){
+  const p=plan.steps[ack];quiet();$('pop').close();$('pop').dataset.k='';
+  if(how=='end'){run=0;say(t$.ended);draw();return}
+  if(how=='late'){const l=Math.floor((Date.now()-run)/6e4-p[0]);run+=l*6e4;say(t$.added(l))}
+  ack++;keep();tick();
+}
+$('pop').addEventListener('cancel',e=>e.preventDefault());
+const load=(s,t)=>edit(()=>{st=JSON.parse(JSON.stringify(s));sel=null;say(t)});
+document.addEventListener('click',e=>{
+  if(run)sound();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.ok)return confirmStep(d.ok);
+  if(d.lang){setLang(d.lang);say(run?t$.began:t$.hint);draw()}
+  else if(d.r){if(d.r=='x'){const pk=(c,n)=>Object.keys(I).filter(k=>I[k][1]==c).sort(()=>Math.random()-.5).slice(0,n);
+      load(mk([...pk('p',1),...pk('v',2),...pk('e',1)].join(' '),Object.keys(S)[Math.random()*6|0],''),t$.rmsg)}
+    else{const r=R[d.r];load(mk(r[1],r[2],r[3]),t$.lmsg)}}
+  else if(d.c){tab=d.c;draw()}
+  else if(d.i)add(d.i);
+  else if(d.f){if(lock())return;sel=sel==d.f?null:+d.f;draw();if(sel!=null)$('edit').scrollIntoView({block:'nearest'})}
+  else if(d.q)edit(()=>{const i=st.items[sel],u=I[i.id][3]=='u'?1:25;i.q=Math.min(I[i.id][4]*2,Math.max(u==1?1:50,i.q+u*d.q))});
+  else if(d.p)edit(()=>{st.items[sel].pin=+d.p});
+  else if(d.del)edit(()=>{st.items.splice(sel,1);sel=null});
+  else if(d.sw)edit(()=>{st.items[sel]={id:d.sw,q:I[d.sw][2],pin:st.items[sel].pin}});
+  else if(d.s)edit(()=>{st.s=d.s});
+  else if(d.x)edit(()=>{st.x=st.x.includes(d.x)?st.x.filter(k=>k!=d.x):[...st.x,d.x]});
+  else if(d.l)load(saved[d.l],t$.lmsg);
+  else if(d.d){saved.splice(d.d,1);draw()}
+  else if(b.id=='undo'){if(lock())return;st=JSON.parse(hist.pop());sel=null;say(t$.undone);draw()}
+  else if(b.id=='clear')edit(()=>{st.items=[];st.x=[];sel=null;say(t$.cleared)});
+  else if(b.id=='go'){if(run){run=0;say(t$.ended)}else{run=Date.now();sel=null;ack=1;sound();beep(1);say(t$.began)}draw()}
+  else if(b.id=='save'){if(!st.items.length)return;const j=JSON.stringify(st);if(!saved.some(s=>JSON.stringify(s)==j))saved.push(JSON.parse(j));draw();b.textContent=keep()?t$.saved:t$.nos;setTimeout(()=>b.textContent=t$.save,1800)}
+  else if(b.id=='copy'){const t=`${plan.name}\n${$('ktot').textContent}, ${plan.tot} min${plan.prog?`, ${t$.prog} ${plan.prog}`:''}\n\n${t$.shop}\n${plan.L.map(i=>`- ${I[i.id][0]}: ${amt(i)}`).concat(st.x.map(k=>`- ${X[k][0]}: ${X[k][1]}`)).join('\n')}\n- ${t$.sauce}, ${S[st.s][0]}: ${S[st.s][1]}\n\n${t$.prep}\n${plan.L.map(i=>`- ${I[i.id][0]}: ${low(I[i.id][8])}`).join('\n')}\n\n${t$.cook}\n${plan.steps.map(s=>`Min ${s[0]}: ${s[1]}`).join('\n')}`;
+    const r=m=>{b.textContent=m;setTimeout(()=>b.textContent=t$.copy,1800)};
+    try{navigator.clipboard.writeText(t).then(()=>r(t$.copied),()=>r(t$.noc))}catch(e){r(t$.noc)}}
+});
+setLang(lang);say(t$.hint);
+setInterval(()=>run&&tick(),1000);
+// mantiene la pantalla encendida mientras cocinás, si el teléfono lo permite
+let wl=null;
+async function awake(){try{if(run&&!wl&&document.visibilityState=='visible'){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}else if(!run&&wl)await wl.release()}catch(e){}}
+document.addEventListener('visibilitychange',awake);document.addEventListener('click',()=>setTimeout(awake,0));awake();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+draw();
+}
+</script>
+</body>
+</html>
