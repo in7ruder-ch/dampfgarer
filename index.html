@@ -31,7 +31,7 @@ button:disabled{opacity:.45;cursor:default}
 </head>
 <body>
 <style>
-.top{padding-bottom:28px}.langs{display:flex;justify-content:flex-end;gap:14px;padding:5px;margin-bottom:6px}.langs button{position:relative;min-height:0;padding:0;width:30px;height:20px;border:0;border-radius:4px;opacity:.6}.langs svg{display:block;width:30px;height:20px;border-radius:4px;box-shadow:0 0 0 1px #0003}.langs button[aria-pressed=true]{opacity:1;background:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4.5px var(--ink)}.langs button::after{content:'';position:absolute;inset:-12px -7px}.pre{display:flex;gap:8px;margin-top:10px}.pre button{min-height:50px}.pre [data-r]{flex:none}
+.top{padding-bottom:28px}.pre{display:flex;gap:8px;margin-top:10px}.pre button{min-height:50px}.pre [data-r]{flex:none}
 #cat{flex:1 1 auto;max-width:460px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--sel);color:var(--onsel);border-color:var(--sel)}#cat svg{width:20px;height:20px;flex:none}
 .cols{display:grid;gap:24px;margin-top:12px}
 @media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}}
@@ -65,22 +65,21 @@ button:disabled{opacity:.45;cursor:default}
 .warn{color:var(--red);font-weight:600;font-size:15px;margin-top:8px}
 </style>
 <section class="band top"><div class="in">
-<div class="langs" role="group" aria-label="Idioma, language, Sprache"><button data-lang="es" aria-label="Español"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#74acdf" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 6.7h30v6.6H0z"/><circle cx="15" cy="10" r="2.3" fill="#f6b40e"/></svg></button><button data-lang="en" aria-label="English"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M30 0L0 20"/><path stroke="#c8102e" stroke-width="1.6" d="M0 0l30 20M30 0L0 20"/><path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg></button><button data-lang="de" aria-pressed="true" aria-label="Deutsch"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#000" d="M0 0h30v7H0z"/><path fill="#d00" d="M0 6.7h30v7H0z"/><path fill="#ffce00" d="M0 13.3h30V20H0z"/></svg></button></div>
 <h1 data-t="h1">Was dämpfst du heute?</h1>
-<div class="pre"><button id="cat" aria-haspopup="dialog"><span id="catn"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><button data-r="x" data-t="rnd"></button></div>
+<div class="pre"><button id="cat" aria-haspopup="dialog"><span id="catn"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><button data-r="x" data-t="rnd">Überrasch mich</button></div>
 <div class="cols">
 <div>
   <div class="pot">
     <div class="lid"></div><div id="trays"></div>
-    <div class="base"><div class="scr"><div class="big" id="clock"></div><div class="pg" id="pg"><span data-t="prog"></span><b class="big" id="pn"></b></div><p id="scr"></p></div></div>
+    <div class="base"><div class="scr"><div class="big" id="clock"></div><div class="pg" id="pg"><span data-t="prog">Programm</span><b class="big" id="pn"></b></div><p id="scr"></p></div></div>
   </div>
-  <div class="adj" id="adj" hidden><p data-t="adj"></p><div><button data-m="-5">−5</button><button data-m="-1">−1</button><button data-m="1">+1</button><button data-m="5">+5</button></div></div>
-  <div class="row ctl"><button class="main" id="go">Empezar a cocinar</button><button id="undo" data-t="undo">Deshacer</button><button id="clear" data-t="clear">Vaciar</button></div>
+  <div class="adj" id="adj" hidden><p data-t="adj">Restliche Minuten anpassen</p><div><button data-m="-5">−5</button><button data-m="-1">−1</button><button data-m="1">+1</button><button data-m="5">+5</button></div></div>
+  <div class="row ctl"><button class="main" id="go">Empezar a cocinar</button><button id="undo" data-t="undo">Rückgängig</button><button id="clear" data-t="clear">Leeren</button></div>
   <div class="edit" id="edit" hidden></div>
-  <p class="soft" id="msg" role="status" style="text-align:center;margin-top:10px">Tocá un alimento de la bandeja para cambiarlo, moverlo o ajustar la cantidad.</p>
+  <p class="soft" id="msg" role="status" style="text-align:center;margin-top:10px">Tippe auf eine Zutat im Korb, um sie zu tauschen, zu verschieben oder die Menge zu ändern.</p>
 </div>
 <div class="pick">
-  <h2 data-t="ing">Ingredientes</h2>
+  <h2 data-t="ing">Zutaten</h2>
   <div class="row" style="margin-top:10px" id="tabs"></div>
   <div class="grid" id="grid"></div>
   <div class="bal"><p id="bal"></p><div id="warns"></div></div>
@@ -104,22 +103,22 @@ ol,ul{margin:10px 0 0;padding:0;list-style:none}
 .sec{margin-top:28px}.sec:first-child{margin-top:0}
 </style>
 <section class="band recipe"><div class="in">
-<div class="head"><h2 id="name"></h2><div class="row"><button id="save" data-t="save">Guardar receta</button><button id="copy" data-t="copy">Copiar con lista de compras</button></div></div>
+<div class="head"><h2 id="name"></h2><div class="row"><button id="save" data-t="save">Rezept speichern</button><button id="copy" data-t="copy">Mit Einkaufsliste kopieren</button></div></div>
 <div class="cols">
 <div>
-  <div class="sec"><h3 data-t="when">Cuándo entra cada cosa</h3><div class="bars" id="bars"></div></div>
-  <div class="sec"><h3 data-t="step">Cocción paso a paso</h3><ol id="steps"></ol></div>
+  <div class="sec"><h3 data-t="when">Wann was hineinkommt</h3><div class="bars" id="bars"></div></div>
+  <div class="sec"><h3 data-t="step">Garen Schritt für Schritt</h3><ol id="steps"></ol></div>
 </div>
 <div>
-  <div class="sec"><h3 data-t="before">Antes de empezar</h3><ul class="plain" id="prep"></ul></div>
-  <div class="sec"><h3 data-t="sauce">Salsa</h3><div class="row" id="sauces" style="margin-top:10px"></div><p id="sauce" style="margin-top:10px"></p></div>
-  <div class="sec"><h3 data-t="kt"></h3><p class="big" id="ktot" style="font-size:40px;margin-top:8px"></p><div class="bars" id="kbars"></div><p class="soft" data-t="kn" style="margin-top:10px"></p></div>
-  <div class="sec"><h3 data-t="extra">Para sumar en el plato, sin vapor</h3><div class="row" id="extras" style="margin-top:10px"></div></div>
+  <div class="sec"><h3 data-t="before">Bevor du anfängst</h3><ul class="plain" id="prep"></ul></div>
+  <div class="sec"><h3 data-t="sauce">Sauce</h3><div class="row" id="sauces" style="margin-top:10px"></div><p id="sauce" style="margin-top:10px"></p></div>
+  <div class="sec"><h3 data-t="kt">Kalorien des Gerichts</h3><p class="big" id="ktot" style="font-size:40px;margin-top:8px"></p><div class="bars" id="kbars"></div><p class="soft" data-t="kn" style="margin-top:10px">Schätzung mit Durchschnittswerten für rohe Zutaten, inklusive Sauce. Je nach Marke und Stück kann es deutlich abweichen.</p></div>
+  <div class="sec"><h3 data-t="extra">Auf dem Teller dazugeben, ohne Dampf</h3><div class="row" id="extras" style="margin-top:10px"></div></div>
 </div>
 </div></div></section>
 
 <section class="band"><div class="in">
-<button id="wipe" data-t="wipe" style="background:none;font-size:15px"></button>
+<button id="wipe" data-t="wipe" style="background:none;font-size:15px">Gespeicherte Daten löschen</button>
 </div></section>
 
 <style>
@@ -135,7 +134,7 @@ dialog::backdrop{background:#22102acc}dialog h2{font-size:30px}
 #inst img{width:60px;height:60px;border-radius:14px}#inst p,#inst .row{grid-column:1/-1}#inst .row{margin-top:6px}#inst .row button{flex:1}
 #inst svg{width:20px;height:20px;vertical-align:-4px}
 </style>
-<div id="inst" role="region" aria-labelledby="ih" hidden><img src="/icon-192.png" alt=""><h3 id="ih" data-t="ih"></h3><p id="itx"></p><div class="row"><button id="ino" data-t="ino"></button><button class="main" id="iyes"></button></div></div>
+<div id="inst" role="region" aria-labelledby="ih" hidden><img src="/icon-192.png" alt=""><h3 id="ih" data-t="ih">Die App immer zur Hand</h3><p id="itx"></p><div class="row"><button id="ino" data-t="ino">Nicht jetzt</button><button class="main" id="iyes"></button></div></div>
 <style>
 #cd{width:min(760px,100vw);max-width:none;margin:auto auto 0;border-radius:24px 24px 0 0;padding:0;height:min(88vh,820px);max-height:none;overflow:hidden}
 #cd[open]{display:flex;flex-direction:column}
@@ -148,8 +147,8 @@ dialog::backdrop{background:#22102acc}dialog h2{font-size:30px}
 .rc .ic{display:flex;flex-wrap:wrap}.rc svg{width:40px;height:40px;margin-right:-4px}.rc b{font:700 17px/1.2 Gabarito,Figtree,sans-serif}.rc small{font-size:14px;font-weight:400;margin-top:auto}
 .rc .del{min-height:36px;font-size:14px;padding:4px}
 </style>
-<dialog id="cd" aria-labelledby="ch"><div class="ch"><div><h2 id="ch" data-t="cat"></h2><button id="cx" data-t="close"></button></div><div id="cf"></div></div><div id="cg"></div></dialog>
-<dialog id="wd" aria-labelledby="wh"><h2 id="wh" data-t="wh"></h2><p data-t="wt" style="margin:12px 0 18px"></p><div class="row"><button id="wno" data-t="wno" style="flex:1"></button><button class="main" id="wyes" data-t="wyes" style="flex:1;background:var(--red);border-color:var(--red);color:var(--on)"></button></div></dialog>
+<dialog id="cd" aria-labelledby="ch"><div class="ch"><div><h2 id="ch" data-t="cat">Rezepte</h2><button id="cx" data-t="close">Schliessen</button></div><div id="cf"></div></div><div id="cg"></div></dialog>
+<dialog id="wd" aria-labelledby="wh"><h2 id="wh" data-t="wh">Alles löschen?</h2><p data-t="wt" style="margin:12px 0 18px">Deine gespeicherten Rezepte und das aktuelle Gericht werden von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.</p><div class="row"><button id="wno" data-t="wno" style="flex:1">Abbrechen</button><button class="main" id="wyes" data-t="wyes" style="flex:1;background:var(--red);border-color:var(--red);color:var(--on)">Alles löschen</button></div></dialog>
 <dialog id="pop" aria-labelledby="pt"><h2 id="pt"></h2><div id="pin"><div class="mini" id="pmini"></div><div id="pfood"></div></div><p id="ptx"></p><div id="pbtn"></div></dialog>
 
 <script>
@@ -319,7 +318,7 @@ de:{kt:'Kalorien des Gerichts',about:'Etwa',kn:'Schätzung mit Durchschnittswert
  ready:'Fertig, guten Appetit',allin:h=>`Alles drin. Fertig um ${h}`,next:m=>`Nächster Korb in ${m} Min.`,noing:'Keine Zutaten',noprog:'Kein Programm, Zeit von Hand',stop:'Beenden',go:'Kochen starten',
  adj:'Restliche Minuten anpassen',adjd:'Uhr angepasst. Ändere die Zeit auch am Dampfgarer.',more5:'Noch nicht gar: 5 Min. mehr',ih:'Die App immer zur Hand',ino:'Nicht jetzt',iyes:'Installieren',iok:'Verstanden',i1:'Füge sie zum Startbildschirm hinzu. Sie öffnet im Vollbild und funktioniert offline.',i2:s=>`Um sie zum Startbildschirm hinzuzufügen, tippe im Browser auf Teilen ${s} und wähle <b>Zum Home-Bildschirm</b>.`,i3:'Um sie zum Startbildschirm hinzuzufügen, öffne das Browsermenü ⋮ und wähle <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>.',wipe:'Gespeicherte Daten löschen',wh:'Alles löschen?',wt:'Deine gespeicherten Rezepte und das aktuelle Gericht werden von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.',wno:'Abbrechen',wyes:'Alles löschen',wiped:'Daten gelöscht.',cat:'Rezepte',close:'Schliessen',F:{all:'Alle',fast:'Bis 25 Min.',fish:'Fisch',meat:'Fleisch',veg:'Vegetarisch',own:'Gespeichert',own1:'Von dir gespeichert'},now:t=>`In Korb ${t} geben`,done:'Ist drin',latenow:n=>`Kommt erst jetzt hinein (+${n} Min.)`,ontime:'War schon rechtzeitig drin',added:n=>`${n} Min. zum Plan hinzugefügt. Stelle sie auch am Dampfgarer mit + ein.`,rmsg:'Zufällige Kombination. Für eine andere nochmals tippen.',lmsg:'Rezept geladen. Ändere, was du willst.',undone:'Rückgängig gemacht.',cleared:'Dampfgarer leer. Wähle Zutaten.',ended:'Kochen beendet.',began:'Lass diesen Bildschirm offen, damit du die Signale hörst. Stelle auch den Timer am Dampfgarer.',saved:'Gespeichert',nos:'Speichern nicht möglich',copied:'Kopiert',noc:'Kopieren nicht möglich',shop:'Einkauf',prep:'Vorbereitung',cook:'Garen',prog:'Programm'}};
 TI.es=Object.fromEntries(Object.keys(I).map(k=>[k,[I[k][0],I[k][8]]]));TS.es=Object.fromEntries(Object.keys(S).map(k=>[k,[...S[k]]]));TX.es=Object.fromEntries(Object.keys(X).map(k=>[k,X[k].slice(0,2)]));TR.es=R.map(r=>r[0]);
-let lang='de',t$=T.de;
+let lang='de',t$=T.de; // la app sale solo en alemán; los textos es y en quedan acá por si se quieren reactivar
 // invitación a poner la app en la pantalla de inicio
 let bip=null;
 const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),droid=/Android/.test(ua),KI='vaporera-invite';
@@ -342,14 +341,13 @@ function setLang(l){
   R.forEach((r,i)=>r[0]=TR[lang][i]);
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t$[e.dataset.t]);
   inviteText();
-  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang==lang));
 }
 let st,hist=[],tab='p',sel=null,saved=[],run=0,plan,ack=1,ac,ring=0,rung=0;
 const mk=(a,s,x)=>({items:a.split(' ').filter(Boolean).map(id=>({id,q:I[id][2],pin:0})),s,x:x.split(' ').filter(Boolean)});
 const okS=s=>s&&Array.isArray(s.items)&&s.items.every(i=>I[i.id]&&i.q>0)&&S[s.s]&&Array.isArray(s.x);
 st=mk(R[0][1],R[0][2],R[0][3]);
-try{const d=JSON.parse(localStorage.getItem(K)||'{}');if(okS(d.st))st=d.st;if(T[d.lang])lang=d.lang;if(Array.isArray(d.saved))saved=d.saved.filter(okS);if(d.run&&Date.now()-d.run<72e5){run=d.run;ack=d.ack||1}}catch(e){}
-const keep=()=>{try{localStorage.setItem(K,JSON.stringify({st,saved,run,ack,lang}));return true}catch(e){return false}};
+try{const d=JSON.parse(localStorage.getItem(K)||'{}');if(okS(d.st))st=d.st;if(Array.isArray(d.saved))saved=d.saved.filter(okS);if(d.run&&Date.now()-d.run<72e5){run=d.run;ack=d.ack||1}}catch(e){}
+const keep=()=>{try{localStorage.setItem(K,JSON.stringify({st,saved,run,ack}));return true}catch(e){return false}};
 const has=(id,f)=>I[id][9].includes(f),raw=id=>has(id,'c'),bowl=id=>has(id,'b');
 const WA={arroz:1.6,semola:1.6,quinoa:2};
 const time=i=>{const d=I[i.id];return raw(i.id)||has(i.id,'m')||i.q>d[4]*.6?d[6]:d[5]};
@@ -529,8 +527,7 @@ document.addEventListener('click',e=>{
   if(b.id=='ino')return hideInvite(14);
   if(b.id=='iyes'){if(bip){bip.prompt();bip=null}return hideInvite(14)}
   if(d.m)return shift(+d.m);
-  if(d.lang){setLang(d.lang);say(run?t$.began:t$.hint);draw()}
-  else if(b.id=='cat'){if(!lock()){cf='all';$('cd').showModal();catalog();$('cg').scrollTop=0}}
+  if(b.id=='cat'){if(!lock()){cf='all';$('cd').showModal();catalog();$('cg').scrollTop=0}}
   else if(b.id=='cx')$('cd').close();
   else if(d.cf){cf=d.cf;catalog();$('cg').scrollTop=0}
   else if(d.r){$('cd').close();if(d.r=='x'){const pk=(c,n)=>Object.keys(I).filter(k=>I[k][1]==c).sort(()=>Math.random()-.5).slice(0,n);
