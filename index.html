@@ -13,7 +13,7 @@
 @font-face{font-family:Gabarito;src:url(/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#ffd43b,#22102a);--ink:light-dark(#2c1233,#fbeefa);--paper:light-dark(#fffdf4,#331b3d);--line:light-dark(#2c123326,#ffffff2b);--soft:light-dark(#5e4666,#d3bbda);--red:light-dark(#d22f16,#ff7a5c);--on:light-dark(#fff,#22102a);--sel:light-dark(#2c1233,#ffd43b);--onsel:light-dark(#fff,#22102a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}button{-webkit-user-select:none;user-select:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.big{font-family:Gabarito,Figtree,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,6vw,46px)}h2{font-size:26px}h3{font-size:19px}p{margin:0}
@@ -432,7 +432,7 @@ function editor(){
   <p>${t$.swap}</p><div class="scroll">${alt.map(k=>`<button data-sw="${k}">${I[k][0]}</button>`).join('')}</div>`;
 }
 function tick(){
-  const{tot,prog,steps}=plan;let el=-1;$('pg').hidden=!prog;$('adj').hidden=!run;$('pn').textContent=prog;
+  const{tot,prog,steps}=plan;let el=-1;$('pg').hidden=!prog;$('adj').hidden=!run;$('undo').hidden=$('clear').hidden=!!run;$('pn').textContent=prog;
   if(run){el=(Date.now()-run)/6e4;const left=Math.max(0,Math.ceil(tot*60-el*60));
     $('clock').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
     const nx=steps.slice(ack).find(s=>s[0]>el);
