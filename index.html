@@ -389,6 +389,9 @@ function add(id){
     else say(t$.add(low(I[id][0])));
     st.items.push({id,q:I[id][2],pin:0})});
 }
+// misma receta: ingredientes, cantidades, bandejas fijadas, salsa y extras, sin importar el orden
+const sig=s=>JSON.stringify([s.items.map(i=>[i.id,i.q,i.pin||0].join()).sort(),s.s,[...s.x].sort()]);
+const isNew=()=>st.items.length>0&&!R.some(r=>sig(mk(r[1],r[2],r[3]))==sig(st))&&!saved.some(s=>sig(s)==sig(st));
 const isR=r=>st.items.map(i=>i.id).sort().join(' ')==r[1].split(' ').sort().join(' ');
 function draw(){
   build();const{L,tot,prog}=plan;
@@ -415,7 +418,7 @@ function draw(){
   $('sauce').textContent=S[st.s][1];
   $('extras').innerHTML=Object.keys(X).map(k=>`<button data-x="${k}" aria-pressed="${st.x.includes(k)}">${X[k][0]}</button>`).join('');
   $('saved').innerHTML=saved.map((s,i)=>`<span class="row" style="gap:4px"><button data-l="${i}">${solveName(s)}</button><button data-d="${i}" aria-label="${t$.del} ${solveName(s)}">${t$.del}</button></span>`).join('')||`<p>${t$.nosave}</p>`;
-  $('undo').disabled=!hist.length;$('clear').disabled=!st.items.length;$('go').disabled=!L.length;
+  $('undo').disabled=!hist.length;$('save').disabled=!isNew();$('clear').disabled=!st.items.length;$('go').disabled=!L.length;
   editor();tick();keep();
 }
 const solveName=s=>list(s.items.map((i,n)=>n?low(I[i.id][0]):I[i.id][0]));
@@ -498,7 +501,7 @@ document.addEventListener('click',e=>{
   else if(b.id=='undo'){if(lock())return;st=JSON.parse(hist.pop());sel=null;say(t$.undone);draw()}
   else if(b.id=='clear')edit(()=>{st.items=[];st.x=[];sel=null;say(t$.cleared)});
   else if(b.id=='go'){if(run){run=0;say(t$.ended)}else{$('inst').hidden=true;run=Date.now();sel=null;ack=1;sound();beep(1);say(t$.began)}draw()}
-  else if(b.id=='save'){if(!st.items.length)return;const j=JSON.stringify(st);if(!saved.some(s=>JSON.stringify(s)==j))saved.push(JSON.parse(j));draw();b.textContent=keep()?t$.saved:t$.nos;setTimeout(()=>b.textContent=t$.save,1800)}
+  else if(b.id=='save'){if(!isNew())return;saved.push(JSON.parse(JSON.stringify(st)));draw();b.textContent=keep()?t$.saved:t$.nos;setTimeout(()=>b.textContent=t$.save,1800)}
   else if(b.id=='copy'){const t=`${plan.name}\n${$('ktot').textContent}, ${plan.tot} min${plan.prog?`, ${t$.prog} ${plan.prog}`:''}\n\n${t$.shop}\n${plan.L.map(i=>`- ${I[i.id][0]}: ${amt(i)}`).concat(st.x.map(k=>`- ${X[k][0]}: ${X[k][1]}`)).join('\n')}\n- ${t$.sauce}, ${S[st.s][0]}: ${S[st.s][1]}\n\n${t$.prep}\n${plan.L.map(i=>`- ${I[i.id][0]}: ${low(I[i.id][8])}`).join('\n')}\n\n${t$.cook}\n${plan.steps.map(s=>`Min ${s[0]}: ${s[1]}`).join('\n')}`;
     const r=m=>{b.textContent=m;setTimeout(()=>b.textContent=t$.copy,1800)};
     try{navigator.clipboard.writeText(t).then(()=>r(t$.copied),()=>r(t$.noc))}catch(e){r(t$.noc)}}
